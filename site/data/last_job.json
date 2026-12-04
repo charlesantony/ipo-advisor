@@ -1,10 +1,31 @@
 {
-  "completed_at_ist": "2026-12-04T10:58:42.201327+05:30",
+  "completed_at_ist": "2026-12-04T14:31:26.262101+05:30",
   "result": {
-    "mode": "refresh",
-    "phase": "morning",
-    "fetched_at_ist": "2026-12-04T10:58:22.395549+05:30",
+    "mode": "decision",
+    "fetched_at_ist": "2026-12-04T14:31:05.676626+05:30",
     "live_records": 8,
+    "decision_saved_count": 8,
+    "email_alert": {
+      "eligible_alerts": 1,
+      "new_alerts": 1,
+      "email": {
+        "configured": true,
+        "alerts": 1,
+        "sent_alerts": 1,
+        "failed_alerts": 0,
+        "batch_sent": true,
+        "batch_kind": "CLOSING",
+        "status": 200,
+        "response": {
+          "ok": true,
+          "sent": 4,
+          "subscribers": 4,
+          "alerts": 1,
+          "failed": 0,
+          "quota_remaining": 96
+        }
+      }
+    },
     "prospective_status": "MODEL_REVIEW_COMPLETED"
   }
 }
