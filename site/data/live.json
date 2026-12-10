@@ -1,209 +1,13 @@
 {
-  "fetched_at_utc": "2026-12-10T09:01:02.649154+00:00",
-  "fetched_at_ist": "2026-12-10T14:31:02.649154+05:30",
+  "fetched_at_utc": "2026-12-10T15:01:06.120821+00:00",
+  "fetched_at_ist": "2026-12-10T20:31:06.120821+05:30",
   "status_filter": "LIVE",
   "type_filter": "ALL",
   "records": [
     {
-      "symbol": "MILEGEARS",
-      "type": "Mainboard",
-      "name": "Milestone Gears",
-      "status": "LIVE",
-      "exchanges": null,
-      "details_url": null,
-      "drhp_url": null,
-      "rhp_url": null,
-      "start_date": "2026-12-08",
-      "end_date": "2026-12-10",
-      "listing_date": "2026-12-15",
-      "price_low": 211.0,
-      "price_high": 222.0,
-      "lot_size": 67.0,
-      "issue_size_cr": null,
-      "fresh_issue_cr": null,
-      "ofs_cr": null,
-      "gmp_value": 5.0,
-      "gmp_gain_pct": 2.25,
-      "gmp_date": "10 December",
-      "gmp_source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
-      "gmp_trends": [
-        {
-          "date": "10 December",
-          "gmp": "₹5",
-          "gain": "2.25%",
-          "source": "IPOWATCH_LATEST_DASHBOARD"
-        }
-      ],
-      "qib_x": 0.96,
-      "nii_x": 0.1,
-      "retail_x": 0.2,
-      "total_x": 0.4,
-      "strengths": [],
-      "risks": [],
-      "about_company": null,
-      "raw": {
-        "symbol": "MILEGEARS",
-        "type": "Mainboard",
-        "name": "Milestone Gears",
-        "priceRange": "₹211 – ₹222",
-        "lotSize": "67 Shares",
-        "status": "LIVE",
-        "schedule": {
-          "startDate": "2026-12-08",
-          "endDate": "2026-12-10",
-          "listingDate": "2026-12-15",
-          "upiMandateDeadline": "2026-12-10",
-          "allotmentFinalization": "2026-12-11",
-          "refundInitiation": "2026-12-14",
-          "shareCredit": "2026-12-14",
-          "mandateEndDate": "2026-12-25",
-          "lockInEndDateAnchor50": "2027-01-09",
-          "lockInEndDateAnchorRemaining": "2027-03-10"
-        }
-      },
-      "gmp_fallback_source": "IPOWATCH_LATEST_DASHBOARD",
-      "gmp_status": "VERIFIED",
-      "gmp_validation": {
-        "complete": true,
-        "status": "FALLBACK",
-        "provider_gmp_missing": true,
-        "attempted_sources": [
-          "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
-        ],
-        "errors": [],
-        "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
-        "source_kind": "IPOWATCH_LATEST_DASHBOARD",
-        "gmp_value": 5.0,
-        "gmp_gain_pct": 2.25
-      },
-      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
-      "subscription_age_minutes": 0.0,
-      "subscription_validation": {
-        "complete": true,
-        "status": "FALLBACK",
-        "source": "https://groww.in/ipo/subscription",
-        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
-        "age_minutes": 0.0,
-        "provider_subscription_missing": true,
-        "attempted_sources": [
-          "https://groww.in/ipo/subscription"
-        ],
-        "errors": [],
-        "field_sources": {
-          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
-        }
-      },
-      "readiness": {
-        "identity": true,
-        "schedule": true,
-        "price": true,
-        "issue_size": false,
-        "gmp": true,
-        "gmp_history": false,
-        "qib": true,
-        "nii": true,
-        "retail": true,
-        "total_subscription": true,
-        "prospectus": false,
-        "risks": false
-      },
-      "features": {
-        "gmp_latest_pct": 2.25,
-        "gmp_change_1obs": null,
-        "gmp_change_3obs": null,
-        "log_qib": 0.6729444732424258,
-        "log_nii": 0.09531017980432487,
-        "log_retail": 0.18232155679395462,
-        "log_total": 0.33647223662121295,
-        "log_issue_size": null,
-        "ofs_ratio": null
-      },
-      "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.271,
-        "nii_x_per_hour": 0.027,
-        "retail_x_per_hour": 0.036,
-        "total_x_per_hour": 0.108
-      },
-      "is_closing_today": true,
-      "would_be_1430_decision_snapshot": true,
-      "recommendation": {
-        "policy_version": "research-v1.1",
-        "segment": "MAINBOARD",
-        "action": "AVOID",
-        "action_priority": 2,
-        "research_confidence": "MEDIUM",
-        "finality": {
-          "canonical": true,
-          "code": "CAPTURED_1430_IST",
-          "label": "CANONICAL_1430_RETAINED",
-          "captured_at_ist": "2026-12-10T14:31:02.649154+05:30"
-        },
-        "predictions": {
-          "gmp_input_pct": 2.25,
-          "total_subscription_x": 0.4,
-          "log_total": 0.33647223662121295,
-          "gmp_prediction_pct": -1.25,
-          "subscription_prediction_pct": -14.83,
-          "prediction_cap_pct": null
-        },
-        "primary_prediction_pct": -1.25,
-        "ranking_score": -1.25,
-        "signal_conflict": false,
-        "reason": [
-          "GMP model is below the +5% research threshold.",
-          "Total-subscription model is neutral/weak."
-        ],
-        "training": {
-          "source_year": 2024,
-          "source_rows": 52,
-          "gmp_complete_rows": 25,
-          "subscription_complete_rows": 51
-        },
-        "evidence": {
-          "gmp_ge_10": {
-            "cases": 6,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 31.2,
-            "worst_gain_pct": 12.9
-          },
-          "gmp_ge_20": {
-            "cases": 4,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 37.8,
-            "worst_gain_pct": 20.09
-          },
-          "subscription_ge_20": {
-            "cases": 58,
-            "win_rate_pct": 84.5,
-            "avg_gain_pct": 17.01,
-            "worst_gain_pct": -3.42
-          }
-        },
-        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "data_quality": {
-          "subscription_fresh_for_canonical": true,
-          "subscription_age_minutes": 0.0,
-          "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "canonical_max_age_minutes": 45
-        },
-        "display_decision_source": "CAPTURED_1430_IST",
-        "public_signal": {
-          "locked": false,
-          "action": "AVOID",
-          "reason": null
-        }
-      }
-    },
-    {
-      "symbol": "LALBABA",
-      "type": "Mainboard",
-      "name": "Lalbaba Engineering",
+      "symbol": "FIBE",
+      "type": "MAINBOARD",
+      "name": "Social Worth Technologies",
       "status": "LIVE",
       "exchanges": null,
       "details_url": null,
@@ -212,9 +16,9 @@
       "start_date": "2026-12-10",
       "end_date": "2026-12-14",
       "listing_date": "2026-12-17",
-      "price_low": 400.0,
-      "price_high": 422.0,
-      "lot_size": 35.0,
+      "price_low": 170.0,
+      "price_high": 179.0,
+      "lot_size": 83.0,
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
@@ -223,19 +27,19 @@
       "gmp_date": null,
       "gmp_source": null,
       "gmp_trends": [],
-      "qib_x": 0.0,
-      "nii_x": 0.23,
-      "retail_x": 0.27,
-      "total_x": 0.18,
+      "qib_x": 1.05,
+      "nii_x": 0.01,
+      "retail_x": 0.03,
+      "total_x": 0.31,
       "strengths": [],
       "risks": [],
       "about_company": null,
       "raw": {
-        "symbol": "LALBABA",
-        "type": "Mainboard",
-        "name": "Lalbaba Engineering",
-        "priceRange": "₹400 – ₹422",
-        "lotSize": "35 Shares",
+        "symbol": "FIBE",
+        "type": "MAINBOARD",
+        "name": "Social Worth Technologies",
+        "priceRange": "₹170.00 - ₹179.00",
+        "lotSize": "83 Shares",
         "status": "LIVE",
         "schedule": {
           "startDate": "2026-12-10",
@@ -262,14 +66,14 @@
         "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -301,19 +105,19 @@
         "gmp_latest_pct": null,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.0,
-        "log_nii": 0.20701416938432615,
-        "log_retail": 0.23901690047049992,
-        "log_total": 0.16551443847757338,
+        "log_qib": 0.7178397931503169,
+        "log_nii": 0.009950330853168083,
+        "log_retail": 0.0295588022415444,
+        "log_total": 0.27002713721306015,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.099,
-        "retail_x_per_hour": 0.108,
-        "total_x_per_hour": 0.072
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 0.115,
+        "nii_x_per_hour": 0.002,
+        "retail_x_per_hour": 0.002,
+        "total_x_per_hour": 0.033
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -330,14 +134,14 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 0.18,
-          "log_total": 0.16551443847757338,
+          "total_subscription_x": 0.31,
+          "log_total": 0.27002713721306015,
           "gmp_prediction_pct": null,
-          "subscription_prediction_pct": -17.64,
+          "subscription_prediction_pct": -15.92,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": -17.64,
-        "ranking_score": -17.64,
+        "primary_prediction_pct": -15.92,
+        "ranking_score": -15.92,
         "signal_conflict": false,
         "reason": [
           "GMP is unavailable and subscription model is below +10%.",
@@ -378,9 +182,200 @@
       }
     },
     {
-      "symbol": "FIBE",
-      "type": "Mainboard",
-      "name": "Social Worth Technologies",
+      "symbol": "MILEGEARS",
+      "type": "MAINBOARD",
+      "name": "Milestone Gears",
+      "status": "LIVE",
+      "exchanges": null,
+      "details_url": null,
+      "drhp_url": null,
+      "rhp_url": null,
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-10",
+      "listing_date": "2026-12-15",
+      "price_low": 211.0,
+      "price_high": 222.0,
+      "lot_size": 67.0,
+      "issue_size_cr": null,
+      "fresh_issue_cr": null,
+      "ofs_cr": null,
+      "gmp_value": 1.0,
+      "gmp_gain_pct": 0.45,
+      "gmp_date": "10 December",
+      "gmp_source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
+      "gmp_trends": [
+        {
+          "date": "10 December",
+          "gmp": "₹1",
+          "gain": "0.45%",
+          "source": "IPOWATCH_LATEST_DASHBOARD"
+        }
+      ],
+      "qib_x": 2.72,
+      "nii_x": 0.29,
+      "retail_x": 0.31,
+      "total_x": 1.0,
+      "strengths": [],
+      "risks": [],
+      "about_company": null,
+      "raw": {
+        "symbol": "MILEGEARS",
+        "type": "MAINBOARD",
+        "name": "Milestone Gears",
+        "priceRange": "₹211.00 - ₹222.00",
+        "lotSize": "67 Shares",
+        "status": "LIVE",
+        "schedule": {
+          "startDate": "2026-12-08",
+          "endDate": "2026-12-10",
+          "listingDate": "2026-12-15",
+          "upiMandateDeadline": "2026-12-10",
+          "allotmentFinalization": "2026-12-11",
+          "refundInitiation": "2026-12-14",
+          "shareCredit": "2026-12-14",
+          "mandateEndDate": "2026-12-25",
+          "lockInEndDateAnchor50": "2027-01-09",
+          "lockInEndDateAnchorRemaining": "2027-03-10"
+        }
+      },
+      "gmp_fallback_source": "IPOWATCH_LATEST_DASHBOARD",
+      "gmp_status": "VERIFIED",
+      "gmp_validation": {
+        "complete": true,
+        "status": "FALLBACK",
+        "provider_gmp_missing": true,
+        "attempted_sources": [
+          "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
+        ],
+        "errors": [],
+        "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
+        "source_kind": "IPOWATCH_LATEST_DASHBOARD",
+        "gmp_value": 1.0,
+        "gmp_gain_pct": 0.45
+      },
+      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
+      "subscription_age_minutes": 0.0,
+      "subscription_validation": {
+        "complete": true,
+        "status": "FALLBACK",
+        "source": "https://groww.in/ipo/subscription",
+        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
+        "age_minutes": 0.0,
+        "provider_subscription_missing": true,
+        "attempted_sources": [
+          "https://groww.in/ipo/subscription"
+        ],
+        "errors": [],
+        "field_sources": {
+          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
+        }
+      },
+      "readiness": {
+        "identity": true,
+        "schedule": true,
+        "price": true,
+        "issue_size": false,
+        "gmp": true,
+        "gmp_history": false,
+        "qib": true,
+        "nii": true,
+        "retail": true,
+        "total_subscription": true,
+        "prospectus": false,
+        "risks": false
+      },
+      "features": {
+        "gmp_latest_pct": 0.45,
+        "gmp_change_1obs": null,
+        "gmp_change_3obs": null,
+        "log_qib": 1.3137236682850553,
+        "log_nii": 0.2546422183735807,
+        "log_retail": 0.27002713721306015,
+        "log_total": 0.6931471805599453,
+        "log_issue_size": null,
+        "ofs_ratio": null
+      },
+      "velocity": {
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 0.293,
+        "nii_x_per_hour": 0.032,
+        "retail_x_per_hour": 0.018,
+        "total_x_per_hour": 0.1
+      },
+      "is_closing_today": true,
+      "would_be_1430_decision_snapshot": false,
+      "recommendation": {
+        "policy_version": "research-v1.1",
+        "segment": "MAINBOARD",
+        "action": "AVOID",
+        "action_priority": 2,
+        "research_confidence": "MEDIUM",
+        "finality": {
+          "canonical": true,
+          "code": "CAPTURED_1430_IST",
+          "label": "CANONICAL_1430_RETAINED",
+          "captured_at_ist": "2026-12-10T14:31:02.649154+05:30"
+        },
+        "predictions": {
+          "gmp_input_pct": 0.45,
+          "total_subscription_x": 1.0,
+          "log_total": 0.6931471805599453,
+          "gmp_prediction_pct": -3.17,
+          "subscription_prediction_pct": -8.97,
+          "prediction_cap_pct": null
+        },
+        "primary_prediction_pct": -1.25,
+        "ranking_score": -3.17,
+        "signal_conflict": false,
+        "reason": [
+          "GMP model is below the +5% research threshold.",
+          "Total-subscription model is neutral/weak.",
+          "POST-2:30 PM — latest research signal; canonical snapshot should be retained"
+        ],
+        "training": {
+          "source_year": 2024,
+          "source_rows": 52,
+          "gmp_complete_rows": 25,
+          "subscription_complete_rows": 51
+        },
+        "evidence": {
+          "gmp_ge_10": {
+            "cases": 6,
+            "win_rate_pct": 100.0,
+            "avg_gain_pct": 31.2,
+            "worst_gain_pct": 12.9
+          },
+          "gmp_ge_20": {
+            "cases": 4,
+            "win_rate_pct": 100.0,
+            "avg_gain_pct": 37.8,
+            "worst_gain_pct": 20.09
+          },
+          "subscription_ge_20": {
+            "cases": 58,
+            "win_rate_pct": 84.5,
+            "avg_gain_pct": 17.01,
+            "worst_gain_pct": -3.42
+          }
+        },
+        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
+        "display_decision_source": "CAPTURED_1430_IST",
+        "public_signal": {
+          "locked": false,
+          "action": "AVOID",
+          "reason": null
+        }
+      }
+    },
+    {
+      "symbol": "LALBABA",
+      "type": "MAINBOARD",
+      "name": "Lalbaba Engineering",
       "status": "LIVE",
       "exchanges": null,
       "details_url": null,
@@ -389,9 +384,9 @@
       "start_date": "2026-12-10",
       "end_date": "2026-12-14",
       "listing_date": "2026-12-17",
-      "price_low": 170.0,
-      "price_high": 179.0,
-      "lot_size": 83.0,
+      "price_low": 400.0,
+      "price_high": 422.0,
+      "lot_size": 35.0,
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
@@ -400,19 +395,19 @@
       "gmp_date": null,
       "gmp_source": null,
       "gmp_trends": [],
-      "qib_x": 0.36,
-      "nii_x": 0.0,
-      "retail_x": 0.02,
-      "total_x": 0.11,
+      "qib_x": 0.06,
+      "nii_x": 0.61,
+      "retail_x": 0.48,
+      "total_x": 0.39,
       "strengths": [],
       "risks": [],
       "about_company": null,
       "raw": {
-        "symbol": "FIBE",
-        "type": "Mainboard",
-        "name": "Social Worth Technologies",
-        "priceRange": "₹170 – ₹179",
-        "lotSize": "83 Shares",
+        "symbol": "LALBABA",
+        "type": "MAINBOARD",
+        "name": "Lalbaba Engineering",
+        "priceRange": "₹400.00 - ₹422.00",
+        "lotSize": "35 Shares",
         "status": "LIVE",
         "schedule": {
           "startDate": "2026-12-10",
@@ -439,14 +434,14 @@
         "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -478,19 +473,19 @@
         "gmp_latest_pct": null,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.3074846997479606,
-        "log_nii": 0.0,
-        "log_retail": 0.019802627296179712,
-        "log_total": 0.10436001532424277,
+        "log_qib": 0.058268908123975775,
+        "log_nii": 0.4762341789963716,
+        "log_retail": 0.3920420877760237,
+        "log_total": 0.3293037471426004,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.325,
-        "nii_x_per_hour": 0.0,
-        "retail_x_per_hour": 0.0,
-        "total_x_per_hour": 0.09
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 0.01,
+        "nii_x_per_hour": 0.063,
+        "retail_x_per_hour": 0.035,
+        "total_x_per_hour": 0.035
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -507,14 +502,14 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 0.11,
-          "log_total": 0.10436001532424277,
+          "total_subscription_x": 0.39,
+          "log_total": 0.3293037471426004,
           "gmp_prediction_pct": null,
-          "subscription_prediction_pct": -18.65,
+          "subscription_prediction_pct": -14.95,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": -18.65,
-        "ranking_score": -18.65,
+        "primary_prediction_pct": -14.95,
+        "ranking_score": -14.95,
         "signal_conflict": false,
         "reason": [
           "GMP is unavailable and subscription model is below +10%.",
@@ -556,7 +551,7 @@
     },
     {
       "symbol": "VERITASFIN",
-      "type": "Mainboard",
+      "type": "MAINBOARD",
       "name": "Veritas Finance",
       "status": "LIVE",
       "exchanges": null,
@@ -577,18 +572,18 @@
       "gmp_date": null,
       "gmp_source": null,
       "gmp_trends": [],
-      "qib_x": 0.12,
-      "nii_x": 0.03,
+      "qib_x": 0.98,
+      "nii_x": 0.04,
       "retail_x": 0.05,
-      "total_x": 0.06,
+      "total_x": 0.31,
       "strengths": [],
       "risks": [],
       "about_company": null,
       "raw": {
         "symbol": "VERITASFIN",
-        "type": "Mainboard",
+        "type": "MAINBOARD",
         "name": "Veritas Finance",
-        "priceRange": "₹333 – ₹351",
+        "priceRange": "₹333.00 - ₹351.00",
         "lotSize": "42 Shares",
         "status": "LIVE",
         "schedule": {
@@ -616,14 +611,14 @@
         "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -655,19 +650,19 @@
         "gmp_latest_pct": null,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.11332868530700317,
-        "log_nii": 0.0295588022415444,
+        "log_qib": 0.6830968447064438,
+        "log_nii": 0.039220713153281295,
         "log_retail": 0.04879016416943201,
-        "log_total": 0.058268908123975775,
+        "log_total": 0.27002713721306015,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.009,
-        "retail_x_per_hour": 0.009,
-        "total_x_per_hour": 0.0
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 0.143,
+        "nii_x_per_hour": 0.002,
+        "retail_x_per_hour": 0.0,
+        "total_x_per_hour": 0.042
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -684,14 +679,14 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 0.06,
-          "log_total": 0.058268908123975775,
+          "total_subscription_x": 0.31,
+          "log_total": 0.27002713721306015,
           "gmp_prediction_pct": null,
-          "subscription_prediction_pct": -19.4,
+          "subscription_prediction_pct": -15.92,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": -19.4,
-        "ranking_score": -19.4,
+        "primary_prediction_pct": -15.92,
+        "ranking_score": -15.92,
         "signal_conflict": false,
         "reason": [
           "GMP is unavailable and subscription model is below +10%.",
@@ -733,8 +728,8 @@
     },
     {
       "symbol": "MEHTAHITEC",
-      "type": "Mainboard",
-      "name": "Mehta Hitech Industries",
+      "type": "MAINBOARD",
+      "name": "Mehta Hitech",
       "status": "LIVE",
       "exchanges": null,
       "details_url": null,
@@ -749,30 +744,30 @@
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
-      "gmp_value": 24.0,
-      "gmp_gain_pct": 10.0,
+      "gmp_value": 23.0,
+      "gmp_gain_pct": 9.58,
       "gmp_date": "10 December",
       "gmp_source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
       "gmp_trends": [
         {
           "date": "10 December",
-          "gmp": "₹24",
-          "gain": "10.00%",
+          "gmp": "₹23",
+          "gain": "9.58%",
           "source": "IPOWATCH_LATEST_DASHBOARD"
         }
       ],
-      "qib_x": 1.69,
-      "nii_x": 84.88,
-      "retail_x": 16.38,
-      "total_x": 26.25,
+      "qib_x": 65.14,
+      "nii_x": 227.48,
+      "retail_x": 33.58,
+      "total_x": 82.05,
       "strengths": [],
       "risks": [],
       "about_company": null,
       "raw": {
         "symbol": "MEHTAHITEC",
-        "type": "Mainboard",
-        "name": "Mehta Hitech Industries",
-        "priceRange": "₹225 – ₹240",
+        "type": "MAINBOARD",
+        "name": "Mehta Hitech",
+        "priceRange": "₹225.00 - ₹240.00",
         "lotSize": "60 Shares",
         "status": "LIVE",
         "schedule": {
@@ -800,18 +795,18 @@
         "errors": [],
         "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
         "source_kind": "IPOWATCH_LATEST_DASHBOARD",
-        "gmp_value": 24.0,
-        "gmp_gain_pct": 10.0
+        "gmp_value": 23.0,
+        "gmp_gain_pct": 9.58
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -840,25 +835,25 @@
         "risks": false
       },
       "features": {
-        "gmp_latest_pct": 10.0,
+        "gmp_latest_pct": 9.58,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.9895411936137477,
-        "log_nii": 4.45295097301058,
-        "log_retail": 2.8553201198372458,
-        "log_total": 3.305053521109253,
+        "log_qib": 4.191773707553646,
+        "log_nii": 5.431448679151219,
+        "log_retail": 3.5432754802551445,
+        "log_total": 4.419442836059304,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.054,
-        "nii_x_per_hour": 40.553,
-        "retail_x_per_hour": 5.147,
-        "total_x_per_hour": 10.989
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 10.573,
+        "nii_x_per_hour": 23.763,
+        "retail_x_per_hour": 2.866,
+        "total_x_per_hour": 9.299
       },
       "is_closing_today": true,
-      "would_be_1430_decision_snapshot": true,
+      "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
         "segment": "MAINBOARD",
@@ -872,19 +867,20 @@
           "captured_at_ist": "2026-12-10T14:31:02.649154+05:30"
         },
         "predictions": {
-          "gmp_input_pct": 10.0,
-          "total_subscription_x": 26.25,
-          "log_total": 3.305053521109253,
-          "gmp_prediction_pct": 7.01,
-          "subscription_prediction_pct": 33.94,
+          "gmp_input_pct": 9.58,
+          "total_subscription_x": 82.05,
+          "log_total": 4.419442836059304,
+          "gmp_prediction_pct": 6.56,
+          "subscription_prediction_pct": 52.24,
           "prediction_cap_pct": null
         },
         "primary_prediction_pct": 7.01,
-        "ranking_score": 7.01,
+        "ranking_score": 6.56,
         "signal_conflict": false,
         "reason": [
           "GMP model is positive but below the +10% subscribe threshold.",
-          "Total-subscription model is strongly supportive."
+          "Total-subscription model is strongly supportive.",
+          "POST-2:30 PM — latest research signal; canonical snapshot should be retained"
         ],
         "training": {
           "source_year": 2024,
@@ -913,12 +909,6 @@
           }
         },
         "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "data_quality": {
-          "subscription_fresh_for_canonical": true,
-          "subscription_age_minutes": 0.0,
-          "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "canonical_max_age_minutes": 45
-        },
         "display_decision_source": "CAPTURED_1430_IST",
         "public_signal": {
           "locked": false,
@@ -929,7 +919,7 @@
     },
     {
       "symbol": "INCRDFIN",
-      "type": "Mainboard",
+      "type": "MAINBOARD",
       "name": "InCred Holdings",
       "status": "LIVE",
       "exchanges": null,
@@ -951,17 +941,17 @@
       "gmp_source": null,
       "gmp_trends": [],
       "qib_x": 2.19,
-      "nii_x": 0.07,
-      "retail_x": 0.09,
-      "total_x": 0.67,
+      "nii_x": 0.14,
+      "retail_x": 0.12,
+      "total_x": 0.69,
       "strengths": [],
       "risks": [],
       "about_company": null,
       "raw": {
         "symbol": "INCRDFIN",
-        "type": "Mainboard",
+        "type": "MAINBOARD",
         "name": "InCred Holdings",
-        "priceRange": "₹123 – ₹130",
+        "priceRange": "₹123.00 - ₹130.00",
         "lotSize": "115 Shares",
         "status": "LIVE",
         "schedule": {
@@ -989,14 +979,14 @@
         "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1029,18 +1019,18 @@
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 1.1600209167967532,
-        "log_nii": 0.06765864847381481,
-        "log_retail": 0.08617769624105233,
-        "log_total": 0.5128236264286637,
+        "log_nii": 0.1310282624064041,
+        "log_retail": 0.11332868530700317,
+        "log_total": 0.5247285289349821,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.009,
-        "nii_x_per_hour": 0.009,
-        "retail_x_per_hour": 0.009,
-        "total_x_per_hour": 0.018
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 0.0,
+        "nii_x_per_hour": 0.012,
+        "retail_x_per_hour": 0.005,
+        "total_x_per_hour": 0.003
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -1057,14 +1047,14 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 0.67,
-          "log_total": 0.5128236264286637,
+          "total_subscription_x": 0.69,
+          "log_total": 0.5247285289349821,
           "gmp_prediction_pct": null,
-          "subscription_prediction_pct": -11.94,
+          "subscription_prediction_pct": -11.74,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": -11.94,
-        "ranking_score": -11.94,
+        "primary_prediction_pct": -11.74,
+        "ranking_score": -11.74,
         "signal_conflict": false,
         "reason": [
           "GMP is unavailable and subscription model is below +10%.",
@@ -1127,10 +1117,10 @@
       "gmp_date": null,
       "gmp_source": null,
       "gmp_trends": [],
-      "qib_x": 1.0,
-      "nii_x": 2.53,
-      "retail_x": 1.09,
-      "total_x": 1.46,
+      "qib_x": 1.8,
+      "nii_x": 5.58,
+      "retail_x": 3.39,
+      "total_x": 3.57,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -1138,7 +1128,7 @@
         "symbol": "MOTHERAGRI",
         "type": "SME",
         "name": "Mother Agri Food",
-        "priceRange": "₹40 – ₹42",
+        "priceRange": "₹40.00 - ₹42.00",
         "lotSize": "3000 Shares",
         "status": "LIVE",
         "schedule": {
@@ -1166,14 +1156,14 @@
         "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1205,22 +1195,22 @@
         "gmp_latest_pct": null,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.6931471805599453,
-        "log_nii": 1.2612978709452054,
-        "log_retail": 0.7371640659767197,
-        "log_total": 0.9001613499442714,
+        "log_qib": 1.0296194171811583,
+        "log_nii": 1.884034745337226,
+        "log_retail": 1.47932922708708,
+        "log_total": 1.5195132049061133,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.903,
-        "nii_x_per_hour": 0.415,
-        "retail_x_per_hour": 0.415,
-        "total_x_per_hour": 0.542
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 0.133,
+        "nii_x_per_hour": 0.508,
+        "retail_x_per_hour": 0.383,
+        "total_x_per_hour": 0.352
       },
       "is_closing_today": true,
-      "would_be_1430_decision_snapshot": true,
+      "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
         "segment": "SME",
@@ -1235,17 +1225,18 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 1.46,
-          "log_total": 0.9001613499442714,
+          "total_subscription_x": 3.57,
+          "log_total": 1.5195132049061133,
           "gmp_prediction_pct": null,
-          "subscription_prediction_pct": -24.48,
+          "subscription_prediction_pct": -13.93,
           "prediction_cap_pct": 90.0
         },
         "primary_prediction_pct": -24.48,
-        "ranking_score": -24.48,
+        "ranking_score": -13.93,
         "signal_conflict": false,
         "reason": [
-          "GMP is unavailable and subscription model is below +10%."
+          "GMP is unavailable and subscription model is below +10%.",
+          "POST-2:30 PM — latest research signal; canonical snapshot should be retained"
         ],
         "training": {
           "source_year": 2024,
@@ -1274,12 +1265,6 @@
           }
         },
         "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "data_quality": {
-          "subscription_fresh_for_canonical": true,
-          "subscription_age_minutes": 0.0,
-          "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "canonical_max_age_minutes": 45
-        },
         "display_decision_source": "CAPTURED_1430_IST",
         "public_signal": {
           "locked": false,
@@ -1291,7 +1276,7 @@
     {
       "symbol": "SOBO",
       "type": "SME",
-      "name": "SOBO Films Holding",
+      "name": "Sobo Films",
       "status": "LIVE",
       "exchanges": null,
       "details_url": null,
@@ -1321,8 +1306,8 @@
       "raw": {
         "symbol": "SOBO",
         "type": "SME",
-        "name": "SOBO Films Holding",
-        "priceRange": "₹81",
+        "name": "Sobo Films",
+        "priceRange": "₹81.00",
         "lotSize": "1600 Shares",
         "status": "LIVE",
         "schedule": {
@@ -1390,7 +1375,7 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
+        "minutes_since_previous": 360.1,
         "qib_x_per_hour": null,
         "nii_x_per_hour": null,
         "retail_x_per_hour": null,
@@ -1480,10 +1465,10 @@
       "gmp_date": null,
       "gmp_source": null,
       "gmp_trends": [],
-      "qib_x": 0.83,
-      "nii_x": 0.75,
-      "retail_x": 0.36,
-      "total_x": 0.52,
+      "qib_x": 2.03,
+      "nii_x": 0.96,
+      "retail_x": 0.4,
+      "total_x": 0.72,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -1491,7 +1476,7 @@
         "symbol": "ACOL",
         "type": "SME",
         "name": "Aditya Creative Ornaments",
-        "priceRange": "₹101 – ₹106",
+        "priceRange": "₹101.00 - ₹106.00",
         "lotSize": "1200 Shares",
         "status": "LIVE",
         "schedule": {
@@ -1519,14 +1504,14 @@
         "source": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+      "subscription_observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-10T14:31:02.649154+05:30",
+        "observed_at_ist": "2026-12-10T20:31:06.120821+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1558,19 +1543,19 @@
         "gmp_latest_pct": null,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.6043159668533296,
-        "log_nii": 0.5596157879354227,
-        "log_retail": 0.3074846997479606,
-        "log_total": 0.41871033485818504,
+        "log_qib": 1.1085626195212777,
+        "log_nii": 0.6729444732424258,
+        "log_retail": 0.33647223662121295,
+        "log_total": 0.5423242908253616,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 66.4,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.036,
-        "retail_x_per_hour": 0.018,
-        "total_x_per_hour": 0.018
+        "minutes_since_previous": 360.1,
+        "qib_x_per_hour": 0.2,
+        "nii_x_per_hour": 0.035,
+        "retail_x_per_hour": 0.007,
+        "total_x_per_hour": 0.033
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -1587,14 +1572,14 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 0.52,
-          "log_total": 0.41871033485818504,
+          "total_subscription_x": 0.72,
+          "log_total": 0.5423242908253616,
           "gmp_prediction_pct": null,
-          "subscription_prediction_pct": -32.69,
+          "subscription_prediction_pct": -30.58,
           "prediction_cap_pct": 90.0
         },
-        "primary_prediction_pct": -32.69,
-        "ranking_score": -32.69,
+        "primary_prediction_pct": -30.58,
+        "ranking_score": -30.58,
         "signal_conflict": false,
         "reason": [
           "GMP is unavailable and subscription model is below +10%.",
@@ -1643,7 +1628,7 @@
       "api_status": "success",
       "api_status_code": 200,
       "message": "IPO details fetched successfully",
-      "response_bytes": 2910,
+      "response_bytes": 2923,
       "rate_remaining_endpoint": "119",
       "rate_remaining_global": "239",
       "count": 6
@@ -1655,7 +1640,7 @@
       "api_status": "success",
       "api_status_code": 200,
       "message": "IPO details fetched successfully",
-      "response_bytes": 1471,
+      "response_bytes": 1474,
       "rate_remaining_endpoint": "119",
       "rate_remaining_global": "239",
       "count": 3
@@ -1664,7 +1649,7 @@
   "errors": [],
   "decision_saved_count": 9,
   "saved_count": 9,
-  "capture_reason": "manual_1430_recovery",
+  "capture_reason": "github_action_day2_2030",
   "public_filtered_closed_count": 0,
   "public_signal_policy": {
     "version": "public-signal-gate-v1",
