@@ -490,3 +490,11 @@ def validate_or_fill_gmp(
 
     item["gmp_validation"] = validation
     return item
+
+
+# IPO Advisor data-integrity upgrade: public demand-only policy.
+# Old fallback is intentionally bypassed; never carry questionable GMP forward.
+from ipo_integrity import suppress_live_gmp
+
+def validate_or_fill_gmp(record, previous=None, now_ist=None, max_carry_age_minutes=120):
+    return suppress_live_gmp(record)

@@ -720,3 +720,86 @@ function setupV0532SegmentFilter() {
 }
 
 setupV0532SegmentFilter();
+
+
+/* IPO Advisor data integrity: demand facts, no GMP or model advice. */
+function integrityNumber(v) {
+  if (v === null || v === undefined || v === "") return null;
+  const x = Number(v); return Number.isFinite(x) ? x : null;
+}
+function integrityDemand(n) {
+  const v = n.subscription_validation || {};
+  const total = integrityNumber(n.total_x);
+  const observedAge = v.observed_at_ist ? ageMinutes(v.observed_at_ist) : null;
+  const age = observedAge === null ? integrityNumber(v.age_minutes) : observedAge;
+  if (!v.complete || total === null || total < 0 || age === null || age > 45 || age < 0 || v.status === "CARRIED_FORWARD") return "DATA PENDING / STALE";
+  if (total < 1) return "NOT FULLY SUBSCRIBED";
+  return total >= 10 ? "10x+ TOTAL DEMAND" : "FULLY SUBSCRIBED";
+}
+function integrityApplication(n) {
+  const lot = integrityNumber(n.lot_size), price = integrityNumber(n.price_high);
+  if (!lot || !price || lot < 1 || !Number.isInteger(lot) || price < 0) return null;
+  const segment = String(n.type || "").toUpperCase();
+  let lots;
+  if (segment === "MAINBOARD") lots = 1;
+  else if (segment === "SME" && String(n.start_date || "") >= "2025-07-12") lots = 2;
+  else return null;
+  const amount = lots * lot * price;
+  if ((segment === "SME" && amount <= 200000) || (segment === "MAINBOARD" && amount > 200000)) return null;
+  return { shares: lots * lot, amount, lots };
+}
+function integrityMetric(label, value, note="") {
+  return `<div class="metric"><small>${esc(label)}</small><strong>${esc(value)}</strong>${note ? `<div class="muted">${esc(note)}</div>` : ""}</div>`;
+}
+renderLive = function(data) {
+  $("liveUpdated").textContent = liveFreshnessText(data);
+  const records = v0532Filter(data?.records || []).slice().sort((a,b) => String(a.end_date || "9999").localeCompare(String(b.end_date || "9999")) || String(a.name || "").localeCompare(String(b.name || "")));
+  $("liveCards").innerHTML = records.map(n => {
+    const a = integrityApplication(n), sub = n.subscription_validation || {};
+    const status = integrityDemand(n);
+    const closeDate = String(n.end_date || "");
+    const closed = closeDate && (closeDate < istDateKey() || (closeDate === istDateKey() && istClockMinutes() >= (n.type === "SME" ? 960 : 1020)));
+    const source = sub.source_kind || sub.source || n.subscription_source || "Source not supplied";
+    return `<article class="card"><div class="card-head"><div class="card-title"><h3>${esc(n.name || n.symbol || "IPO")}</h3><div class="muted">${esc(n.type || "")} · Closes ${esc(shortListedDate(n.end_date) || "Unknown")}</div></div><span class="action watch">${esc(closed ? "BIDDING CLOSED" : status)}</span></div>
+    <div class="metric-grid">
+    ${integrityMetric("Price band", n.price_low != null && n.price_high != null ? money(n.price_low) + " – " + money(n.price_high) : money(n.price_high))}
+    ${integrityMetric("Minimum application", a ? money(a.amount) : "Pending verification", a ? `${a.shares} shares · ${a.lots} lot(s) · calculated` : "")}
+    ${integrityMetric("Total demand", fmt(n.total_x,"x"), source)}
+    ${integrityMetric("QIB demand", fmt(n.qib_x,"x"))}
+    ${integrityMetric("NII demand", fmt(n.nii_x,"x"))}
+    ${integrityMetric(n.type === "SME" ? "Individual / retail feed" : "Retail demand", fmt(n.retail_x,"x"))}
+    ${integrityMetric("Listing date", shortListedDate(n.listing_date) || "Pending")}
+    ${integrityMetric("Subscription observed", sub.observed_at_ist ? formatIstTimestamp(sub.observed_at_ist) : "Unknown")}
+    </div><div class="card-note">Demand is not a listing-return forecast. Verify lot size, deadline and prospectus with the exchange or your broker.</div></article>`;
+  }).join("") || `<div class="panel">No live IPO data available.</div>`;
+};
+renderHealth = function(h,p,live) {
+  const r = v0532Filter(live?.records || []);
+  const fresh = r.filter(n => integrityDemand(n) !== "DATA PENDING / STALE").length;
+  $("stats").innerHTML = `<div class="stat"><small>Live IPO records</small><strong>${r.length}</strong></div><div class="stat"><small>Fresh demand observations</small><strong>${fresh}</strong></div><div class="stat"><small>IPOs tracked</small><strong>${esc(fmt(h?.year_tracker_rows))}</strong></div>`;
+  $("generatedAt").textContent = live?.fetched_at_ist ? `Last updated: ${formatIstTimestamp(live.fetched_at_ist)}` : "Waiting for data…";
+};
+renderTracker = function(t) {
+  const rows = v0532Filter(t?.rows || []);
+  $("trackerBody").innerHTML = rows.map(r => `<tr><td><strong>${esc(r.name || "IPO")}</strong></td><td>${esc(r.ipo_type || "—")}</td><td>${esc(r.issue_close || "—")}</td><td>${esc(fmt(r.total_x,"x"))}</td><td>${esc(fmt(r.actual_listing_gain_pct,"%"))}</td></tr>`).join("");
+};
+renderProspective = function(p) {
+  $("prospectiveStatus").textContent = "Public model audit paused while historical GMP inputs are reviewed. Original research records remain preserved separately.";
+  $("prospectiveStats").textContent = "";
+  $("prospectiveBody").textContent = "";
+  $("progressBar").style.width = "0%";
+};
+const integrityRenderListedBase = renderListed;
+renderListed = function(data) {
+  integrityRenderListedBase(data);
+  const rows = v0532Filter(data?.records || []);
+  const count = rows.filter(r => integrityNumber(r.application_shares) > 0).length;
+  $("listedUpdated").textContent += ` · ${count} of ${rows.length} application sizes available`;
+};
+const integrityAppHtmlBase = v0532aApplicationHtml;
+v0532aApplicationHtml = function(row) {
+  if (!(integrityNumber(row.application_shares) > 0)) return '<span class="muted">Pending verification</span>';
+  const base = integrityAppHtmlBase(row);
+  const source = row.application_source ? `<div class="muted">${esc(row.application_source.replaceAll("_", " "))}</div>` : "";
+  return base + source;
+};

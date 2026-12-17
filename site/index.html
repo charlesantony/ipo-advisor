@@ -10,7 +10,7 @@
   <header class="topbar">
     <div>
       <h1>IPO Advisor</h1>
-      <p>IPO listing-gain research dashboard</p>
+      <p>IPO demand, application and listed-performance dashboard</p>
     </div>
     <span class="badge">Research only</span>
   </header>
@@ -21,7 +21,7 @@
       Verify all IPO information independently before applying.
     </section>
 
-    <section class="subscribe-panel">
+    <section class="subscribe-panel" style="display:none" aria-hidden="true">
       <div class="subscribe-copy">
         <h2>Get IPO alerts by email</h2>
         <p>
@@ -84,7 +84,7 @@
     <section id="tab-live" class="tabpane active">
       <div class="section-head">
         <div>
-          <h2>Live IPO signals</h2>
+          <h2>Live IPO demand and application details</h2>
           <p id="liveUpdated" class="muted"></p>
         </div>
       </div>
@@ -96,8 +96,7 @@
         <div>
           <h2>IPO Tracker</h2>
           <p class="muted">
-            Tracks the research signal through the IPO lifecycle and compares
-            the retained closing-day checkpoint with the eventual listing result.
+            Tracks subscription demand and actual listing results. Model calls are paused for data review.
           </p>
         </div>
       </div>
@@ -105,9 +104,7 @@
         <table>
           <thead>
             <tr>
-              <th>IPO</th><th>Type</th><th>Status</th><th>Research signal</th>
-              <th>Pred gain</th><th>GMP</th>
-              <th>Total sub</th><th>Actual</th><th>Outcome</th>
+              <th>IPO</th><th>Type</th><th>Issue close</th><th>Total subscription</th><th>Actual listing return</th>
             </tr>
           </thead>
           <tbody id="trackerBody"></tbody>
