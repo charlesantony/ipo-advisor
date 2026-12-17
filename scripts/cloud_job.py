@@ -26,9 +26,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 
 def _json_write(path, value):
-    if path.parent == SITE_DATA and path.name in {"live.json", "year_tracker.json", "prospective.json"}:
-        from ipo_integrity import public_export
-        value = public_export(value)
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
     temp.write_text(
@@ -212,7 +209,7 @@ def _retain_1430_display_decisions(db, live_payload):
             continue
 
         row = canonical.get(_canonical_key(record))
-        if not row or row.get("gmp_input_pct") is not None:
+        if not row:
             continue
 
         rec = record.get("recommendation") or {}
@@ -334,23 +331,38 @@ def _public_live_signal_state(record):
 
 
 def _apply_public_live_signal_gate(live_payload):
-    # Interim demand-only public mode: old checkpoint recommendations may be
-    # contaminated. Do not publish or email any model recommendation here.
-    from ipo_integrity import live_demand, suppress_live_gmp, POLICY
-    for i, original in enumerate(live_payload.get("records") or []):
-        record = suppress_live_gmp(original)
-        record["demand_status"] = live_demand(record)
-        record["recommendation"] = {
-            "policy_version": POLICY, "action": "LOCKED", "action_priority": 0,
-            "research_confidence": None, "primary_prediction_pct": None,
-            "ranking_score": -999.0, "predictions": {"total_subscription_x": record.get("total_x")},
-            "public_signal": {"locked": True, "action": "LOCKED", "reason": "DEMAND_ONLY_POLICY"},
-            "reason": ["Public model calls suspended; subscription observations are not return forecasts."],
-        }
-        live_payload["records"][i] = record
-    live_payload["public_signal_policy"] = {"version": POLICY, "locked_label": "Demand data only"}
-    return live_payload
+    """Sanitize public live JSON while preserving raw model state in the DB."""
+    for record in live_payload.get("records") or []:
+        rec = dict(record.get("recommendation") or {})
+        # V2 remains available through Model Audit, not the normal public feed.
+        rec.pop("shadow_v2", None)
+        state = _public_live_signal_state(record)
+        rec["public_signal"] = state
 
+        if state["locked"]:
+            rec["action"] = "LOCKED"
+            rec["action_priority"] = 0
+            rec["research_confidence"] = None
+            rec["primary_prediction_pct"] = None
+            rec["ranking_score"] = -999.0
+            rec["signal_conflict"] = False
+            rec["reason"] = ["Relevant data not available."]
+
+            preds = dict(rec.get("predictions") or {})
+            # Keep observed market inputs visible, but hide derived model
+            # outputs so a locked call cannot be inferred from public JSON.
+            preds["gmp_prediction_pct"] = None
+            preds["subscription_prediction_pct"] = None
+            preds["log_total"] = None
+            rec["predictions"] = preds
+
+        record["recommendation"] = rec
+
+    live_payload["public_signal_policy"] = {
+        "version": "public-signal-gate-v1",
+        "locked_label": "Relevant data not available",
+    }
+    return live_payload
 
 
 def _public_tracker_row(row):
@@ -1107,8 +1119,82 @@ def _alert_from_record(
 
 
 def _send_day2_email(live_payload):
-    return {"eligible_alerts": 0, "new_alerts": 0, "sent_alerts": 0, "status": "PAUSED_DATA_INTEGRITY_REVIEW"}
+    from email_alert_sender import send_research_alerts
 
+    today = datetime.now(IST).date()
+    ledger = _load_ledger()
+    sent_map = ledger.setdefault("day2", {})
+    candidates = []
+
+    for record in live_payload.get("records") or []:
+        start = _parse_iso_date(record.get("start_date"))
+        end = _parse_iso_date(record.get("end_date"))
+        rec = record.get("recommendation") or {}
+        public_signal = rec.get("public_signal") or {}
+        action = rec.get("action")
+
+        if public_signal.get("locked") or action == "LOCKED":
+            continue
+
+        # Day-2 alert is useful only before the actual closing day.
+        if not start or not end or not (start <= today < end):
+            continue
+        if _bidding_day_number(start, today) != 2:
+            continue
+        if action not in {"STRONG SUBSCRIBE", "SUBSCRIBE"}:
+            continue
+
+        key = _record_key(record)
+        if key in sent_map:
+            continue
+        candidates.append((key, record))
+
+    if not candidates:
+        print(
+            "EMAIL_DAY2_NO_ALERTS "
+            "No new Day-2 STRONG SUBSCRIBE/SUBSCRIBE signals."
+        )
+        return {
+            "eligible_alerts": 0,
+            "new_alerts": 0,
+            "sent_alerts": 0,
+        }
+
+    alerts = [
+        _alert_from_record(record, "DAY2_EARLY")
+        for _, record in candidates
+    ]
+    result = send_research_alerts(
+        alerts,
+        dashboard_url=os.environ.get(
+            "PUBLIC_DASHBOARD_URL", ""
+        ).strip(),
+    )
+
+    if result.get("configured") and (
+        result.get("failed_alerts") == 0
+    ):
+        now = datetime.now(IST).isoformat()
+        for key, record in candidates:
+            action = (
+                (record.get("recommendation") or {})
+                .get("action")
+            )
+            sent_map[key] = {
+                "sent_at_ist": now,
+                "action": action,
+                "name": record.get("name"),
+                "segment": record.get("type"),
+                "start_date": record.get("start_date"),
+                "end_date": record.get("end_date"),
+            }
+        _json_write(SENT_LEDGER, ledger)
+
+    return {
+        "eligible_alerts": len(candidates),
+        "new_alerts": len(candidates),
+        "email": result,
+    }
 
 
 def _promote_emailed_manual_recoveries(db):
@@ -1159,8 +1245,94 @@ def _promote_emailed_manual_recoveries(db):
 
 
 def _send_closing_email(live_payload):
-    return {"eligible_alerts": 0, "new_alerts": 0, "sent_alerts": 0, "status": "PAUSED_DATA_INTEGRITY_REVIEW"}
+    from email_alert_sender import send_research_alerts
 
+    today = datetime.now(IST).date().isoformat()
+    ledger = _load_ledger()
+    early_map = ledger.setdefault("day2", {})
+    closing_map = ledger.setdefault("closing", {})
+    candidates = []
+
+    for record in live_payload.get("records") or []:
+        if str(record.get("end_date") or "") != today:
+            continue
+
+        rec = record.get("recommendation") or {}
+        public_signal = rec.get("public_signal") or {}
+        action = rec.get("action") or "NOT READY"
+        key = _record_key(record)
+
+        if public_signal.get("locked") or action == "LOCKED":
+            continue
+        early = early_map.get(key)
+        early_action = (
+            early.get("action")
+            if isinstance(early, dict)
+            else ""
+        )
+
+        # Normal closing-day email is sent only for a positive V1 signal.
+        # If a Day-2 early alert was sent, always send the closing-day update
+        # so the subscriber sees whether that early signal strengthened,
+        # weakened, or reversed.
+        qualifies_now = action in {
+            "STRONG SUBSCRIBE", "SUBSCRIBE"
+        }
+        if not qualifies_now and not early:
+            continue
+        if key in closing_map:
+            continue
+
+        alert_kind = (
+            "CLOSING_UPDATE" if early
+            else "CLOSING_DAY"
+        )
+        alert = _alert_from_record(
+            record,
+            alert_kind,
+            previous_signal=early_action,
+        )
+        candidates.append((key, record, alert))
+
+    if not candidates:
+        print(
+            "EMAIL_CLOSING_NO_ALERTS "
+            "No new closing-day email is required."
+        )
+        return {
+            "eligible_alerts": 0,
+            "new_alerts": 0,
+            "sent_alerts": 0,
+        }
+
+    result = send_research_alerts(
+        [item[2] for item in candidates],
+        dashboard_url=os.environ.get(
+            "PUBLIC_DASHBOARD_URL", ""
+        ).strip(),
+    )
+
+    if result.get("configured") and (
+        result.get("failed_alerts") == 0
+    ):
+        now = datetime.now(IST).isoformat()
+        for key, record, alert in candidates:
+            closing_map[key] = {
+                "sent_at_ist": now,
+                "action": alert.get("action"),
+                "previous_signal":
+                    alert.get("previous_signal") or "",
+                "name": record.get("name"),
+                "segment": record.get("type"),
+                "end_date": record.get("end_date"),
+            }
+        _json_write(SENT_LEDGER, ledger)
+
+    return {
+        "eligible_alerts": len(candidates),
+        "new_alerts": len(candidates),
+        "email": result,
+    }
 
 
 def _capture_and_export(

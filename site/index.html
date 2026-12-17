@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>IPO Advisor</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="compact-live.css">
 </head>
 <body>
   <header class="topbar">
     <div>
       <h1>IPO Advisor</h1>
-      <p>IPO demand, application and listed-performance dashboard</p>
+      <p>IPO listing-gain research dashboard</p>
     </div>
     <span class="badge">Research only</span>
   </header>
@@ -22,7 +21,7 @@
       Verify all IPO information independently before applying.
     </section>
 
-    <section class="subscribe-panel" style="display:none" aria-hidden="true">
+    <section class="subscribe-panel">
       <div class="subscribe-copy">
         <h2>Get IPO alerts by email</h2>
         <p>
@@ -85,7 +84,7 @@
     <section id="tab-live" class="tabpane active">
       <div class="section-head">
         <div>
-          <h2>Live IPO demand and application details</h2>
+          <h2>Live IPO signals</h2>
           <p id="liveUpdated" class="muted"></p>
         </div>
       </div>
@@ -97,7 +96,8 @@
         <div>
           <h2>IPO Tracker</h2>
           <p class="muted">
-            Tracks subscription demand and actual listing results. Model calls are paused for data review.
+            Tracks the research signal through the IPO lifecycle and compares
+            the retained closing-day checkpoint with the eventual listing result.
           </p>
         </div>
       </div>
@@ -105,7 +105,9 @@
         <table>
           <thead>
             <tr>
-              <th>IPO</th><th>Type</th><th>Issue close</th><th>Total subscription</th><th>Actual listing return</th>
+              <th>IPO</th><th>Type</th><th>Status</th><th>Research signal</th>
+              <th>Pred gain</th><th>GMP</th>
+              <th>Total sub</th><th>Actual</th><th>Outcome</th>
             </tr>
           </thead>
           <tbody id="trackerBody"></tbody>
@@ -171,6 +173,5 @@
   </main>
   <script src="app.js"></script>
   <script src="tracker-live-sync.js"></script>
-  <script src="compact-live.js"></script>
 </body>
 </html>

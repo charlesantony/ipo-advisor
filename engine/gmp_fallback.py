@@ -1,4 +1,11 @@
+"""IPO Market GMP source adapter for the original IPO Advisor.
+
+Preserves validate_or_fill_gmp's public contract; no changes to the model,
+site, database schema, scheduler, or subscription collection.
+"""
+import math
 import re
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -7,494 +14,227 @@ from zoneinfo import ZoneInfo
 
 from logging_utils import logger
 
-IST = ZoneInfo("Asia/Kolkata")
-IPOWATCH_DASHBOARD = (
-    "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
-)
-
-_DASHBOARD_ROWS = None
-_DASHBOARD_ERROR = None
+IST = ZoneInfo('Asia/Kolkata')
+GMP_URL = 'https://www.ipomarket.in/gmp'
+SOURCE_KIND = 'IPOMARKET_GMP_TABLE'
+_CACHE = None
+_CACHE_SECONDS = 60
+_MAX_QUOTE_AGE_MINUTES = 120
 
 
 class _TableParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.rows = []
-        self._row = None
-        self._cell = None
+        self.tables = []
+        self.text = []
+        self.table = self.row = self.cell = None
+        self.ignored = 0
 
     def handle_starttag(self, tag, attrs):
-        tag = tag.lower()
-        if tag == "tr":
-            self._row = []
-        elif tag in ("td", "th") and self._row is not None:
-            self._cell = []
+        if tag in ('script', 'style'):
+            self.ignored += 1
+        if self.ignored:
+            return
+        if tag == 'table':
+            self.table = []
+        elif tag == 'tr' and self.table is not None:
+            self.row = []
+        elif tag in ('td', 'th') and self.row is not None:
+            self.cell = []
 
     def handle_data(self, data):
-        if self._cell is not None:
-            self._cell.append(data)
+        if self.ignored:
+            return
+        self.text.append(data)
+        if self.cell is not None:
+            self.cell.append(data)
 
     def handle_endtag(self, tag):
-        tag = tag.lower()
-        if tag in ("td", "th") and self._cell is not None:
-            text = " ".join("".join(self._cell).split())
-            self._row.append(text)
-            self._cell = None
-        elif tag == "tr" and self._row is not None:
-            if self._row:
-                self.rows.append(self._row)
-            self._row = None
-            self._cell = None
+        if tag in ('script', 'style') and self.ignored:
+            self.ignored -= 1
+            return
+        if self.ignored:
+            return
+        if tag in ('td', 'th') and self.cell is not None:
+            self.row.append(' '.join(' '.join(self.cell).split()))
+            self.cell = None
+        elif tag == 'tr' and self.row is not None:
+            if self.row:
+                self.table.append(self.row)
+            self.row = self.cell = None
+        elif tag == 'table' and self.table is not None:
+            self.tables.append(self.table)
+            self.table = self.row = self.cell = None
 
 
-def _canon(value):
-    text = str(value or "").lower()
-    text = re.sub(r"\b(india|limited|ltd|ipo|mainboard|sme)\b", " ", text)
-    return re.sub(r"[^a-z0-9]+", "", text)
+def _name(s):
+    s = re.sub(r'\b(?:limited|ltd|ipo)\b', ' ', str(s or '').lower())
+    return re.sub(r'[^a-z0-9]', '', s)
 
 
-def _same_company(a, b):
-    ca, cb = _canon(a), _canon(b)
-    if not ca or not cb:
-        return False
-    if ca == cb:
-        return True
-    shorter, longer = sorted((ca, cb), key=len)
-    return len(shorter) >= 8 and shorter in longer
+def _head(s):
+    return re.sub(r'[^a-z0-9₹%]', '', str(s).lower())
 
 
-def _is_zero(value):
-    try:
-        return abs(float(value)) < 1e-12
-    except (TypeError, ValueError):
-        return False
+def _num(s):
+    if isinstance(s, bool) or s is None:
+        return None
+    s = str(s).strip().replace(',', '').replace('−', '-').replace('₹', '').replace('%', '').strip()
+    # Reject ranges, missing markers, and text instead of guessing.
+    if not re.fullmatch(r'[+-]?\d+(?:\.\d+)?', s):
+        return None
+    v = float(s)
+    return v if math.isfinite(v) else None
 
 
-def _gmp_state(value, gain_pct):
-    if value is None and gain_pct is None:
-        return "NOT_AVAILABLE"
-    if (
-        (_is_zero(value) and (gain_pct is None or _is_zero(gain_pct)))
-        or (_is_zero(gain_pct) and (value is None or _is_zero(value)))
-    ):
-        return "UNVERIFIED_ZERO"
-    return "OBSERVED"
-
-
-def _money(value):
-    text = str(value or "").replace(",", "")
-    m = re.search(
-        r"(?:₹|rs\.?|inr)\s*([+-]?[0-9]+(?:\.[0-9]+)?)",
-        text,
-        flags=re.IGNORECASE,
-    )
+def _band_high(s):
+    s = str(s).strip().replace(',', '')
+    m = re.fullmatch(r'₹?\s*(\d+(?:\.\d+)?)\s*(?:[–—-]\s*₹?\s*(\d+(?:\.\d+)?))?', s)
     if not m:
         return None
-    try:
-        return float(m.group(1))
-    except ValueError:
-        return None
+    low = float(m[1]); high = float(m[2] or m[1])
+    return high if 0 < low <= high else None
 
 
-def _percent_from_row(row):
-    for cell in row:
-        m = re.search(r"([+-]?[0-9]+(?:\.[0-9]+)?)\s*%", str(cell))
-        if m:
+def _date(s):
+    for fmt in ('%d %b %Y', '%d %B %Y', '%Y-%m-%d'):
+        try:
+            return datetime.strptime(str(s).strip(), fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def _now(v=None):
+    if v is None:
+        return datetime.now(IST)
+    if not isinstance(v, datetime):
+        v = datetime.fromisoformat(str(v))
+    return (v if v.tzinfo else v.replace(tzinfo=IST)).astimezone(IST)
+
+
+def _source_timestamp(text, now):
+    # Source table caption: updated 18:32 IST, 17 Dec 2026.
+    # Do not manufacture a quote timestamp from the local fetch time.
+    times = set()
+    for m in re.finditer(r'\bupdated\s+(\d{1,2}:\d{2})\s*IST\s*,?\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})', text, re.I):
+        for fmt in ('%H:%M %d %b %Y', '%H:%M %d %B %Y'):
             try:
-                return float(m.group(1))
+                times.add(datetime.strptime(m[1]+' '+m[2], fmt).replace(tzinfo=IST))
+                break
             except ValueError:
                 pass
-    return None
+    if not times:
+        raise ValueError('GMP source timestamp not found')
+    # Both segment tables are expected to carry the same update stamp.
+    observed = min(times)
+    age = (now - observed).total_seconds()/60
+    if not 0 <= age <= _MAX_QUOTE_AGE_MINUTES:
+        raise ValueError('GMP source timestamp stale or future: '+observed.isoformat())
+    return observed
 
 
-def _gain_from_gmp(gmp_value, price_high, row):
-    try:
-        price = float(price_high)
-    except (TypeError, ValueError):
-        price = None
-    if price and price > 0:
-        return round(float(gmp_value) * 100.0 / price, 2)
-    pct = _percent_from_row(row)
-    return round(pct, 2) if pct is not None else None
+def _parse_page(html, now):
+    parser = _TableParser(); parser.feed(html)
+    observed = _source_timestamp(' '.join(' '.join(parser.text).split()), now)
+    rows = []
+    schema_count = 0
+    required = ('company', 'priceband', 'gmp₹', 'gmp%', 'estlisting', 'status', 'closedate')
+    for table in parser.tables:
+        mapping = None
+        for row in table:
+            headers = [_head(x) for x in row]
+            if all(headers.count(k)==1 for k in required):
+                mapping = {k:headers.index(k) for k in required}
+                schema_count += 1
+                continue
+            if mapping is not None and len(row)>max(mapping.values()):
+                rows.append({k:row[i] for k,i in mapping.items()})
+    if not schema_count or not rows:
+        raise ValueError('GMP source schema missing or empty')
+    return rows, observed
 
 
-def _allowed_source(url):
-    try:
-        parsed = urllib.parse.urlparse(str(url or ""))
-    except Exception:
-        return False
-    return (
-        parsed.scheme == "https"
-        and parsed.hostname in {"ipowatch.in", "www.ipowatch.in"}
-    )
+def _load_page(now):
+    global _CACHE
+    if _CACHE and time.monotonic()-_CACHE[0] < _CACHE_SECONDS:
+        rows, observed = _CACHE[1:]
+        if 0 <= (now-observed).total_seconds()/60 <= _MAX_QUOTE_AGE_MINUTES:
+            return rows, observed
+    req = urllib.request.Request(GMP_URL, headers={'User-Agent':'IPO-Advisor/1.0', 'Accept':'text/html,application/xhtml+xml'})
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        url = urllib.parse.urlsplit(resp.geturl())
+        if url.scheme != 'https' or url.hostname not in {'www.ipomarket.in','ipomarket.in'}:
+            raise ValueError('Unexpected GMP redirect')
+        body = resp.read(5_000_001)
+        if len(body)>5_000_000:
+            raise ValueError('Unexpected GMP response size')
+        html = body.decode('utf-8',errors='replace')
+    rows, observed = _parse_page(html,now)
+    _CACHE = (time.monotonic(),rows,observed)
+    return rows, observed
 
 
-def _fetch_rows(url, timeout=8):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (X11; Linux x86_64) "
-                "AppleWebKit/537.36 Chrome/124 Safari/537.36"
-            ),
-            "Accept": "text/html,application/xhtml+xml",
-        },
-        method="GET",
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        body = resp.read().decode("utf-8", errors="replace")
-    parser = _TableParser()
-    parser.feed(body)
-    return parser.rows
-
-
-def _dashboard_rows():
-    global _DASHBOARD_ROWS, _DASHBOARD_ERROR
-    if _DASHBOARD_ROWS is not None:
-        return _DASHBOARD_ROWS
-    if _DASHBOARD_ERROR is not None:
-        raise RuntimeError(_DASHBOARD_ERROR)
-    try:
-        _DASHBOARD_ROWS = _fetch_rows(IPOWATCH_DASHBOARD)
-        return _DASHBOARD_ROWS
-    except Exception as exc:
-        _DASHBOARD_ERROR = str(exc)
-        raise
-
-
-def _from_dashboard(name, price_high):
-    rows = _dashboard_rows()
-    for row in rows:
-        if len(row) < 2 or not _same_company(row[0], name):
+def _quote(rows, record):
+    name = _name(record.get('name'))
+    price = _num(record.get('price_high'))
+    end = _date(record.get('end_date'))
+    if not name or not price or price <= 0 or not end:
+        raise ValueError('IPO identity, price or closing date unavailable')
+    matches = [r for r in rows if _name(r['company'])==name and _date(r['closedate'])==end and _band_high(r['priceband'])==price]
+    if not matches:
+        # No exact match means no validated quote, not proof that GMP is zero.
+        raise ValueError('No exact IPO/price/closing-date match')
+    values = set()
+    for r in matches:
+        if r['status'].strip().upper() not in {'OPEN','CLOSED','UPCOMING'}:
+            raise ValueError('Unrecognized IPO status')
+        gmp,pct,listing = (_num(r[k]) for k in ('gmp₹','gmp%','estlisting'))
+        if gmp is None and pct is None and listing is None:
+            values.add(None)
             continue
-        value = _money(row[1])
-        if value is None:
-            return None
-        gain_pct = _gain_from_gmp(value, price_high, row)
-        return {
-            "gmp_value": value,
-            "gmp_gain_pct": gain_pct,
-            "gmp_state": _gmp_state(value, gain_pct),
-            "gmp_date": datetime.now(IST).strftime("%d %B"),
-            "source": IPOWATCH_DASHBOARD,
-            "source_kind": "IPOWATCH_LATEST_DASHBOARD",
-            "row": row,
-        }
-    return None
+        if gmp is None or pct is None or listing is None or gmp <= -price:
+            raise ValueError('Incomplete or invalid GMP row')
+        expected = gmp*100/price
+        if abs(expected-pct)>.06 or abs(price+gmp-listing)>.51:
+            raise ValueError('GMP percentage or estimated price mismatch')
+        values.add((gmp,round(expected,2)))
+    if len(values)!=1:
+        raise ValueError('Conflicting GMP rows')
+    return next(iter(values))
 
-
-def _looks_like_date(value):
-    text = str(value or "").lower()
-    return bool(
-        re.search(
-            r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"
-            r"(?:uary|ruary|ch|il|e|y|ust|tember|ober|ember)?\b",
-            text,
-        )
-        or re.match(r"^\s*\d{1,2}\b", text)
-    )
-
-
-def _from_detail_page(url, price_high):
-    rows = _fetch_rows(url)
-    for row in rows:
-        if len(row) < 2 or not _looks_like_date(row[0]):
-            continue
-        value = _money(row[1])
-        if value is None:
-            continue
-        gain_pct = _gain_from_gmp(value, price_high, row)
-        return {
-            "gmp_value": value,
-            "gmp_gain_pct": gain_pct,
-            "gmp_state": _gmp_state(value, gain_pct),
-            "gmp_date": row[0],
-            "source": url,
-            "source_kind": "IPOWATCH_DETAIL_PAGE",
-            "row": row,
-        }
-    return None
-
-
-def _parse_ist(value):
-    if not value:
-        return None
-    try:
-        dt = datetime.fromisoformat(str(value))
-    except (TypeError, ValueError):
-        return None
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=IST)
-    return dt.astimezone(IST)
-
-
-def _age_minutes(observed_at_ist, now_ist):
-    observed = _parse_ist(observed_at_ist)
-    current = _parse_ist(now_ist) or datetime.now(IST)
-    if observed is None:
-        return None
-    return max(
-        0.0,
-        round((current - observed).total_seconds() / 60.0, 1),
-    )
-
-
-def _previous_gmp_candidate(previous, now_ist, max_age_minutes):
-    if not previous:
-        return None
-
-    gain_pct = previous.get("gmp_gain_pct")
-    value = previous.get("gmp_value")
-    if (
-        gain_pct is None
-        or _gmp_state(value, gain_pct) != "OBSERVED"
-    ):
-        return None
-
-    observed = (
-        previous.get("fetched_at_ist")
-        or previous.get("created_at_ist")
-    )
-    age = _age_minutes(observed, now_ist)
-    if age is None or age > float(max_age_minutes):
-        return None
-
-    return {
-        "gmp_value": value,
-        "gmp_gain_pct": gain_pct,
-        "gmp_date": previous.get("gmp_date"),
-        "observed_at_ist": observed,
-        "age_minutes": age,
-        "source_kind": "LOCAL_LAST_KNOWN_GMP",
-    }
-
-
-def validate_or_fill_gmp(
-    record,
-    previous=None,
-    now_ist=None,
-    max_carry_age_minutes=120,
-):
-    """Validate current GMP, using a recent prior GMP only on fetch failure."""
-    item = dict(record or {})
-    existing = item.get("gmp_gain_pct")
-    existing_value = item.get("gmp_value")
-    provider_zero_unverified = (
-        existing is not None
-        and _gmp_state(existing_value, existing) == "UNVERIFIED_ZERO"
-    )
-
-    if existing is not None and not provider_zero_unverified:
-        item["gmp_status"] = "VERIFIED"
-        item["gmp_validation"] = {
-            "complete": True,
-            "status": "PROVIDER",
-            "source": item.get("gmp_source"),
-            "provider_gmp_missing": False,
-        }
-        return item
-
-    if provider_zero_unverified:
-        item["gmp_raw_value"] = existing_value
-        item["gmp_raw_gain_pct"] = existing
-        item["gmp_value"] = None
-        item["gmp_gain_pct"] = None
-
-    validation = {
-        "complete": False,
-        "status": "INCOMPLETE",
-        "provider_gmp_missing": True,
-        "attempted_sources": [],
-        "errors": [],
-    }
-    candidate = None
-    zero_candidate = None
-    successful_fetch = False
-
-    try:
-        validation["attempted_sources"].append(IPOWATCH_DASHBOARD)
-        candidate = _from_dashboard(
-            item.get("name"), item.get("price_high")
-        )
-        successful_fetch = True
-        if candidate and candidate.get("gmp_state") == "UNVERIFIED_ZERO":
-            zero_candidate = candidate
-            candidate = None
-    except Exception as exc:
-        validation["errors"].append(
-            f"dashboard: {type(exc).__name__}: {exc}"
-        )
-
-    source = item.get("gmp_source")
-    if candidate is None and _allowed_source(source):
-        try:
-            validation["attempted_sources"].append(source)
-            candidate = _from_detail_page(
-                source, item.get("price_high")
-            )
-            successful_fetch = True
-            if candidate and candidate.get("gmp_state") == "UNVERIFIED_ZERO":
-                zero_candidate = candidate
-                candidate = None
-        except Exception as exc:
-            validation["errors"].append(
-                f"detail: {type(exc).__name__}: {exc}"
-            )
-
-    if candidate is None and zero_candidate is not None:
-        candidate = zero_candidate
-
-    if candidate is not None and candidate.get("gmp_state") == "UNVERIFIED_ZERO":
-        item["gmp_raw_value"] = candidate["gmp_value"]
-        item["gmp_raw_gain_pct"] = candidate["gmp_gain_pct"]
-        item["gmp_value"] = None
-        item["gmp_gain_pct"] = None
-        item["gmp_status"] = "NOT_AVAILABLE"
-        validation.update(
-            {
-                "complete": True,
-                "status": "ZERO_UNVERIFIED",
-                "source": candidate["source"],
-                "source_kind": candidate["source_kind"],
-                "raw_gmp_value": candidate["gmp_value"],
-                "raw_gmp_gain_pct": candidate["gmp_gain_pct"],
-            }
-        )
-        logger.warning(
-            "GMP_ZERO_TREATED_AS_UNAVAILABLE "
-            "name=%r raw_value=%s raw_gain_pct=%s source=%s",
-            item.get("name"),
-            candidate["gmp_value"],
-            candidate["gmp_gain_pct"],
-            candidate["source_kind"],
-        )
-    elif candidate is not None:
-        item["gmp_value"] = candidate["gmp_value"]
-        item["gmp_gain_pct"] = candidate["gmp_gain_pct"]
-        item["gmp_date"] = candidate["gmp_date"]
-        item["gmp_source"] = candidate["source"]
-        item["gmp_fallback_source"] = candidate["source_kind"]
-        item["gmp_status"] = "VERIFIED"
-
-        trends = list(item.get("gmp_trends") or [])
-        trends.insert(
-            0,
-            {
-                "date": candidate["gmp_date"],
-                "gmp": f"₹{candidate['gmp_value']:g}",
-                "gain": (
-                    f"{candidate['gmp_gain_pct']:.2f}%"
-                    if candidate["gmp_gain_pct"] is not None
-                    else None
-                ),
-                "source": candidate["source_kind"],
-            },
-        )
-        item["gmp_trends"] = trends
-        validation.update(
-            {
-                "complete": True,
-                "status": "FALLBACK",
-                "source": candidate["source"],
-                "source_kind": candidate["source_kind"],
-                "gmp_value": candidate["gmp_value"],
-                "gmp_gain_pct": candidate["gmp_gain_pct"],
-            }
-        )
-        logger.info(
-            "GMP_FALLBACK_SUCCESS name=%r value=%s gain_pct=%s source=%s",
-            item.get("name"),
-            candidate["gmp_value"],
-            candidate["gmp_gain_pct"],
-            candidate["source_kind"],
-        )
-    elif successful_fetch:
-        item["gmp_value"] = None
-        item["gmp_gain_pct"] = None
-        item["gmp_status"] = "NOT_AVAILABLE"
-        validation.update(
-            {
-                "complete": True,
-                "status": "VERIFIED_ABSENT",
-                "source": IPOWATCH_DASHBOARD,
-            }
-        )
-        logger.info(
-            "GMP_FALLBACK_VERIFIED_ABSENT name=%r",
-            item.get("name"),
-        )
-    else:
-        carried = _previous_gmp_candidate(
-            previous,
-            now_ist,
-            max_carry_age_minutes,
-        )
-
-        if carried is not None:
-            item["gmp_value"] = carried["gmp_value"]
-            item["gmp_gain_pct"] = carried["gmp_gain_pct"]
-            item["gmp_date"] = carried.get("gmp_date")
-            item["gmp_source"] = carried["source_kind"]
-            item["gmp_fallback_source"] = carried["source_kind"]
-            item["gmp_status"] = "CARRIED_FORWARD"
-
-            trends = list(item.get("gmp_trends") or [])
-            trends.insert(
-                0,
-                {
-                    "date": carried.get("gmp_date"),
-                    "gmp": (
-                        f"₹{carried['gmp_value']:g}"
-                        if carried.get("gmp_value") is not None
-                        else None
-                    ),
-                    "gain": f"{float(carried['gmp_gain_pct']):.2f}%",
-                    "source": carried["source_kind"],
-                },
-            )
-            item["gmp_trends"] = trends
-
-            validation.update(
-                {
-                    "complete": True,
-                    "status": "CARRIED_FORWARD",
-                    "source": carried["source_kind"],
-                    "source_kind": carried["source_kind"],
-                    "observed_at_ist": carried["observed_at_ist"],
-                    "age_minutes": carried["age_minutes"],
-                    "gmp_value": carried["gmp_value"],
-                    "gmp_gain_pct": carried["gmp_gain_pct"],
-                    "fallback_errors": list(validation["errors"]),
-                    "max_carry_age_minutes": max_carry_age_minutes,
-                }
-            )
-            logger.warning(
-                "GMP_CARRY_FORWARD name=%r value=%s gain_pct=%s "
-                "observed_at=%s age_minutes=%s fallback_errors=%r",
-                item.get("name"),
-                carried["gmp_value"],
-                carried["gmp_gain_pct"],
-                carried["observed_at_ist"],
-                carried["age_minutes"],
-                validation["errors"],
-            )
-        else:
-            item["gmp_value"] = None
-            item["gmp_gain_pct"] = None
-            item["gmp_status"] = "FETCH_INCOMPLETE"
-            logger.warning(
-                "GMP_FALLBACK_INCOMPLETE name=%r errors=%r",
-                item.get("name"),
-                validation["errors"],
-            )
-
-    item["gmp_validation"] = validation
-    return item
-
-
-# IPO Advisor data-integrity upgrade: public demand-only policy.
-# Old fallback is intentionally bypassed; never carry questionable GMP forward.
-from ipo_integrity import suppress_live_gmp
 
 def validate_or_fill_gmp(record, previous=None, now_ist=None, max_carry_age_minutes=120):
-    return suppress_live_gmp(record)
+    """Use the replacement GMP source; keep the original downstream contract.
+
+    Old FinAPI/IPOWatch values and database carry-forward are not reused:
+    legacy snapshots do not reliably retain quote-source provenance. A fetch
+    failure is explicitly incomplete, so the existing public gate can lock.
+    """
+    item = dict(record or {})
+    for k in ('gmp_value','gmp_gain_pct','gmp_date','gmp_source','gmp_fallback_source','gmp_raw_value','gmp_raw_gain_pct'):
+        item[k] = None
+    item['gmp_trends'] = []
+    validation = {'complete':False,'status':'INCOMPLETE','provider_gmp_missing':True,'attempted_sources':[GMP_URL],'errors':[],'source':GMP_URL,'source_kind':SOURCE_KIND}
+    item['gmp_status'] = 'FETCH_INCOMPLETE'
+    try:
+        now = _now(now_ist)
+        rows, observed = _load_page(now)
+        quote = _quote(rows,item)
+        validation.update(observed_at_ist=observed.isoformat(),age_minutes=round((now-observed).total_seconds()/60,1))
+        item['gmp_source'] = GMP_URL
+        if quote is None or quote[0]==0:
+            item['gmp_status'] = 'NOT_AVAILABLE'
+            validation.update(complete=True,status='ZERO_UNVERIFIED' if quote else 'VERIFIED_ABSENT')
+            if quote:
+                item['gmp_raw_value'],item['gmp_raw_gain_pct']=quote
+        else:
+            gmp,pct=quote
+            item.update(gmp_value=gmp,gmp_gain_pct=pct,gmp_date=observed.strftime('%d %B'),gmp_fallback_source=SOURCE_KIND,gmp_status='VERIFIED')
+            item['gmp_trends']=[{'date':item['gmp_date'],'gmp':f'₹{gmp:g}','gain':f'{pct:.2f}%','source':SOURCE_KIND}]
+            validation.update(complete=True,status='FALLBACK',gmp_value=gmp,gmp_gain_pct=pct)
+    except Exception as exc:
+        validation['errors'].append(f'{type(exc).__name__}: {exc}')
+        logger.warning('GMP_SOURCE_INCOMPLETE name=%r error=%s',item.get('name'),exc)
+    item['gmp_validation']=validation
+    return item

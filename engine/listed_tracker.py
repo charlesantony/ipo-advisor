@@ -2286,9 +2286,7 @@ def _v0532_parse_application(detail_url, issue_price=None):
         return None
 
     preferred = [c for c in candidates if c["preferred"]]
-    if not preferred:
-        return None
-    pool = preferred
+    pool = preferred or candidates
 
     # The minimum public application has the smallest positive share count.
     chosen = min(
@@ -2456,58 +2454,4 @@ def build_listed_payload(*args, **kwargs):
         len(records),
         fetched,
     )
-    return payload
-
-
-# IPO Advisor data-integrity upgrade: recover application sizes for handoff rows.
-from ipo_integrity import snapshot_application, application_from_detail, detail_candidate
-_build_listed_payload_before_integrity = build_listed_payload
-
-def build_listed_payload(*args, **kwargs):
-    payload = _build_listed_payload_before_integrity(*args, **kwargs)
-    records = payload.get("records") or []
-    state = _load_state()
-    cache = state.setdefault("records", {})
-    deep = bool(kwargs.get("deep_refresh", False))
-    persist = bool(kwargs.get("persist", False))
-    paths = [ROOT / "engine" / "ipo_advisor.db", ROOT / "state" / "ipo_advisor.db"]
-    attempted = 0
-    today = _now().date().isoformat()
-    for row in records:
-        if row.get("application_shares") is not None:
-            continue
-        tracker_key = str(row.get("tracker_key") or "")
-        item = cache.setdefault(tracker_key, {}) if tracker_key else {}
-        app = snapshot_application(row, paths)
-        if (not app and deep and attempted < 25 and row.get("issue_price")
-                and row.get("ipo_type") in ("MAINBOARD", "SME")
-                and item.get("application_detail_attempt_date") != today):
-            url = detail_candidate(row)
-            if url:
-                attempted += 1
-                item["application_detail_attempt_date"] = today
-                try:
-                    body = _http_text(url, timeout=8)
-                    app = application_from_detail(body, row)
-                    if app:
-                        app["application_source_url"] = url
-                except Exception as exc:
-                    logger.warning("APPLICATION_DETAIL_FALLBACK_FAILED name=%r error=%r", row.get("name"), str(exc))
-        if not app:
-            row["application_status"] = "PENDING_VERIFICATION"
-            continue
-        row.update(app)
-        item.update(app)
-        row["application_status"] = "AVAILABLE"
-        shares = app["application_shares"]
-        price = _f(row.get("issue_price"))
-        for field, output in (("listing_price", "listing_gain_loss"), ("current_price", "current_gain_loss")):
-            market_price = _f(row.get(field))
-            row[output] = round((market_price-price)*shares, 2) if price is not None and market_price is not None else None
-    summary = payload.setdefault("summary", {})
-    summary["application_size_available"] = sum(r.get("application_shares") is not None for r in records)
-    summary["application_size_pending"] = len(records) - summary["application_size_available"]
-    payload.setdefault("sources", {})["application_size_fallback"] = ["FINAPI_MATCHED_HISTORICAL_SNAPSHOT", "IPOWATCH_EXPLICIT_APPLICATION_TABLE"]
-    if persist:
-        _save_state(state)
     return payload
