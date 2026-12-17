@@ -1,0 +1,16 @@
+.cards.compact-groups { display:block; }
+.compact-group { margin: 0 0 16px; min-width:0; }
+.compact-group > h3, .compact-group > summary { margin: 10px 0; font-size: 15px; font-weight: 650; }
+.compact-group > summary, .compact-detail > summary { cursor:pointer; }
+.compact-inner { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.compact-ipo, .compact-ipo .card-head, .compact-ipo .card-title, .compact-ipo .metric { min-width:0; }
+.compact-ipo .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.compact-ipo .metric { overflow-wrap:anywhere; }
+.compact-ipo .card-head { flex-wrap:wrap; gap:6px; }
+.compact-small { font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+.compact-detail { border-top:1px solid #d9dee6; padding-top:8px; margin-top:10px; font-size:13px; }
+.compact-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:8px 0; }
+.compact-detail-grid span { overflow-wrap:anywhere; }
+.compact-detail-grid strong { display:block; }
+.compact-source { font-size:11px; line-height:1.4; margin-top:8px; overflow-wrap:anywhere; }
+.compact-disclaimer { font-size:12px; margin:0 0 12px; }
