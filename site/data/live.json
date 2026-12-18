@@ -1,6 +1,6 @@
 {
-  "fetched_at_utc": "2026-12-18T10:44:17.444695+00:00",
-  "fetched_at_ist": "2026-12-18T16:14:17.444695+05:30",
+  "fetched_at_utc": "2026-12-18T12:30:15.868363+00:00",
+  "fetched_at_ist": "2026-12-18T18:00:15.868363+05:30",
   "status_filter": "LIVE",
   "type_filter": "ALL",
   "records": [
@@ -22,15 +22,22 @@
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
-      "gmp_value": null,
-      "gmp_gain_pct": null,
-      "gmp_date": null,
-      "gmp_source": null,
-      "gmp_trends": [],
-      "qib_x": 2.6,
-      "nii_x": 0.6,
-      "retail_x": 0.45,
-      "total_x": 1.1,
+      "gmp_value": 2.0,
+      "gmp_gain_pct": 1.82,
+      "gmp_date": "18 December",
+      "gmp_source": "https://www.ipomarket.in/gmp",
+      "gmp_trends": [
+        {
+          "date": "18 December",
+          "gmp": "₹2",
+          "gain": "1.82%",
+          "source": "IPOMARKET_GMP_TABLE"
+        }
+      ],
+      "qib_x": 5.06,
+      "nii_x": 1.57,
+      "retail_x": 0.93,
+      "total_x": 2.24,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -54,32 +61,34 @@
           "lockInEndDateAnchorRemaining": "2027-03-20"
         }
       },
-      "gmp_fallback_source": null,
+      "gmp_fallback_source": "IPOMARKET_GMP_TABLE",
       "gmp_raw_value": null,
       "gmp_raw_gain_pct": null,
-      "gmp_status": "FETCH_INCOMPLETE",
+      "gmp_status": "VERIFIED",
       "gmp_validation": {
-        "complete": false,
-        "status": "INCOMPLETE",
+        "complete": true,
+        "status": "FALLBACK",
         "provider_gmp_missing": true,
         "attempted_sources": [
           "https://www.ipomarket.in/gmp"
         ],
-        "errors": [
-          "ValueError: GMP percentage or estimated price mismatch"
-        ],
+        "errors": [],
         "source": "https://www.ipomarket.in/gmp",
-        "source_kind": "IPOMARKET_GMP_TABLE"
+        "source_kind": "IPOMARKET_GMP_TABLE",
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3,
+        "gmp_value": 2.0,
+        "gmp_gain_pct": 1.82
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -98,7 +107,7 @@
         "schedule": true,
         "price": true,
         "issue_size": false,
-        "gmp": false,
+        "gmp": true,
         "gmp_history": false,
         "qib": true,
         "nii": true,
@@ -108,31 +117,31 @@
         "risks": false
       },
       "features": {
-        "gmp_latest_pct": null,
+        "gmp_latest_pct": 1.82,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 1.2809338454620645,
-        "log_nii": 0.4700036292457356,
-        "log_retail": 0.37156355643248307,
-        "log_total": 0.7419373447293773,
+        "log_qib": 1.801709800081223,
+        "log_nii": 0.9439058989071285,
+        "log_retail": 0.6575200029167942,
+        "log_total": 1.1755733298042381,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
-        "qib_x_per_hour": 0.138,
-        "nii_x_per_hour": 0.126,
-        "retail_x_per_hour": 0.042,
-        "total_x_per_hour": 0.09
+        "minutes_since_previous": 106.0,
+        "qib_x_per_hour": 1.393,
+        "nii_x_per_hour": 0.549,
+        "retail_x_per_hour": 0.272,
+        "total_x_per_hour": 0.645
       },
       "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
         "segment": "MAINBOARD",
-        "action": "LOCKED",
-        "action_priority": 0,
-        "research_confidence": null,
+        "action": "AVOID",
+        "action_priority": 2,
+        "research_confidence": "MEDIUM",
         "finality": {
           "canonical": true,
           "code": "CAPTURED_1430_IST",
@@ -140,18 +149,20 @@
           "captured_at_ist": "2026-12-18T14:34:02.922076+05:30"
         },
         "predictions": {
-          "gmp_input_pct": null,
-          "total_subscription_x": 1.1,
-          "log_total": null,
-          "gmp_prediction_pct": null,
-          "subscription_prediction_pct": null,
+          "gmp_input_pct": 1.82,
+          "total_subscription_x": 2.24,
+          "log_total": 1.1755733298042381,
+          "gmp_prediction_pct": -1.71,
+          "subscription_prediction_pct": -1.05,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": null,
-        "ranking_score": -999.0,
+        "primary_prediction_pct": -2.68,
+        "ranking_score": -1.71,
         "signal_conflict": false,
         "reason": [
-          "Relevant data not available."
+          "GMP model is below the +5% research threshold.",
+          "Total-subscription model is neutral/weak.",
+          "POST-2:30 PM — latest research signal; canonical snapshot should be retained"
         ],
         "training": {
           "source_year": 2024,
@@ -182,9 +193,9 @@
         "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
         "display_decision_source": "CAPTURED_1430_IST",
         "public_signal": {
-          "locked": true,
-          "action": "LOCKED",
-          "reason": "RELEVANT_DATA_NOT_AVAILABLE"
+          "locked": false,
+          "action": "AVOID",
+          "reason": null
         }
       }
     },
@@ -219,9 +230,9 @@
         }
       ],
       "qib_x": 10.71,
-      "nii_x": 0.49,
-      "retail_x": 0.85,
-      "total_x": 3.59,
+      "nii_x": 0.69,
+      "retail_x": 1.0,
+      "total_x": 3.71,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -259,20 +270,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-18T16:02:00+05:30",
-        "age_minutes": 12.3,
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3,
         "gmp_value": 24.0,
         "gmp_gain_pct": 2.93
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -305,18 +316,18 @@
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 2.4604431776096263,
-        "log_nii": 0.3987761199573678,
-        "log_retail": 0.6151856390902335,
-        "log_total": 1.5238800240724537,
+        "log_nii": 0.5247285289349821,
+        "log_retail": 0.6931471805599453,
+        "log_total": 1.5496879080283263,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
+        "minutes_since_previous": 106.0,
         "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.042,
-        "retail_x_per_hour": 0.078,
-        "total_x_per_hour": 0.048
+        "nii_x_per_hour": 0.113,
+        "retail_x_per_hour": 0.085,
+        "total_x_per_hour": 0.068
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -333,10 +344,10 @@
         },
         "predictions": {
           "gmp_input_pct": 2.93,
-          "total_subscription_x": 3.59,
-          "log_total": 1.5238800240724537,
+          "total_subscription_x": 3.71,
+          "log_total": 1.5496879080283263,
           "gmp_prediction_pct": -0.53,
-          "subscription_prediction_pct": 4.67,
+          "subscription_prediction_pct": 5.1,
           "prediction_cap_pct": null
         },
         "primary_prediction_pct": -0.53,
@@ -411,10 +422,10 @@
           "source": "IPOMARKET_GMP_TABLE"
         }
       ],
-      "qib_x": 0.23,
-      "nii_x": 3.87,
-      "retail_x": 1.77,
-      "total_x": 1.78,
+      "qib_x": 0.28,
+      "nii_x": 5.18,
+      "retail_x": 2.1,
+      "total_x": 2.24,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -452,20 +463,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-18T16:02:00+05:30",
-        "age_minutes": 12.3,
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3,
         "gmp_value": 99.0,
         "gmp_gain_pct": 23.29
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -497,19 +508,19 @@
         "gmp_latest_pct": 23.29,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.20701416938432615,
-        "log_nii": 1.5830939370944985,
-        "log_retail": 1.0188473201992472,
-        "log_total": 1.0224509277025458,
+        "log_qib": 0.2468600779315258,
+        "log_nii": 1.8213182714695995,
+        "log_retail": 1.1314021114911006,
+        "log_total": 1.1755733298042381,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
-        "qib_x_per_hour": 0.006,
-        "nii_x_per_hour": 0.581,
-        "retail_x_per_hour": 0.168,
-        "total_x_per_hour": 0.209
+        "minutes_since_previous": 106.0,
+        "qib_x_per_hour": 0.028,
+        "nii_x_per_hour": 0.742,
+        "retail_x_per_hour": 0.187,
+        "total_x_per_hour": 0.26
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -526,10 +537,10 @@
         },
         "predictions": {
           "gmp_input_pct": 23.29,
-          "total_subscription_x": 1.78,
-          "log_total": 1.0224509277025458,
+          "total_subscription_x": 2.24,
+          "log_total": 1.1755733298042381,
           "gmp_prediction_pct": 21.17,
-          "subscription_prediction_pct": -3.56,
+          "subscription_prediction_pct": -1.05,
           "prediction_cap_pct": null
         },
         "primary_prediction_pct": 21.17,
@@ -598,7 +609,7 @@
       "gmp_source": "https://www.ipomarket.in/gmp",
       "gmp_trends": [],
       "qib_x": 0.0,
-      "nii_x": 0.03,
+      "nii_x": 0.04,
       "retail_x": 0.0,
       "total_x": 0.02,
       "strengths": [],
@@ -638,18 +649,18 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-18T16:02:00+05:30",
-        "age_minutes": 12.3
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -682,18 +693,18 @@
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 0.0,
-        "log_nii": 0.0295588022415444,
+        "log_nii": 0.039220713153281295,
         "log_retail": 0.0,
         "log_total": 0.019802627296179712,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
+        "minutes_since_previous": 106.0,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.006,
         "retail_x_per_hour": 0.0,
-        "total_x_per_hour": 0.006
+        "total_x_per_hour": 0.0
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -781,9 +792,9 @@
       "gmp_source": null,
       "gmp_trends": [],
       "qib_x": 2.76,
-      "nii_x": 1.56,
-      "retail_x": 0.37,
-      "total_x": 1.31,
+      "nii_x": 1.75,
+      "retail_x": 0.44,
+      "total_x": 1.38,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -825,14 +836,14 @@
         "source_kind": "IPOMARKET_GMP_TABLE"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -865,18 +876,18 @@
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 1.324418957401803,
-        "log_nii": 0.9400072584914712,
-        "log_retail": 0.31481073984003355,
-        "log_total": 0.8372475245337022,
+        "log_nii": 1.0116009116784799,
+        "log_retail": 0.36464311358790924,
+        "log_total": 0.8671004876833832,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
-        "qib_x_per_hour": 1.55,
-        "nii_x_per_hour": 0.024,
-        "retail_x_per_hour": 0.03,
-        "total_x_per_hour": 0.461
+        "minutes_since_previous": 106.0,
+        "qib_x_per_hour": 0.0,
+        "nii_x_per_hour": 0.108,
+        "retail_x_per_hour": 0.04,
+        "total_x_per_hour": 0.04
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -893,7 +904,7 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 1.31,
+          "total_subscription_x": 1.38,
           "log_total": null,
           "gmp_prediction_pct": null,
           "subscription_prediction_pct": null,
@@ -957,22 +968,22 @@
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
-      "gmp_value": 270.0,
-      "gmp_gain_pct": 50.09,
+      "gmp_value": 275.0,
+      "gmp_gain_pct": 51.02,
       "gmp_date": "18 December",
       "gmp_source": "https://www.ipomarket.in/gmp",
       "gmp_trends": [
         {
           "date": "18 December",
-          "gmp": "₹270",
-          "gain": "50.09%",
+          "gmp": "₹275",
+          "gain": "51.02%",
           "source": "IPOMARKET_GMP_TABLE"
         }
       ],
       "qib_x": 0.01,
-      "nii_x": 4.28,
-      "retail_x": 2.13,
-      "total_x": 1.99,
+      "nii_x": 6.51,
+      "retail_x": 2.87,
+      "total_x": 2.83,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -1010,20 +1021,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-18T16:02:00+05:30",
-        "age_minutes": 12.3,
-        "gmp_value": 270.0,
-        "gmp_gain_pct": 50.09
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3,
+        "gmp_value": 275.0,
+        "gmp_gain_pct": 51.02
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1052,22 +1063,22 @@
         "risks": false
       },
       "features": {
-        "gmp_latest_pct": 50.09,
+        "gmp_latest_pct": 51.02,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 0.009950330853168083,
-        "log_nii": 1.66392609771817,
-        "log_retail": 1.1410330045520618,
-        "log_total": 1.095273387402595,
+        "log_nii": 2.0162354657760435,
+        "log_retail": 1.3532545070416904,
+        "log_total": 1.3428648031925547,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
-        "qib_x_per_hour": 0.006,
-        "nii_x_per_hour": 1.035,
-        "retail_x_per_hour": 0.401,
-        "total_x_per_hour": 0.425
+        "minutes_since_previous": 106.0,
+        "qib_x_per_hour": 0.0,
+        "nii_x_per_hour": 1.263,
+        "retail_x_per_hour": 0.419,
+        "total_x_per_hour": 0.476
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -1076,26 +1087,26 @@
         "segment": "MAINBOARD",
         "action": "STRONG SUBSCRIBE",
         "action_priority": 5,
-        "research_confidence": "MEDIUM",
+        "research_confidence": "HIGHER",
         "finality": {
           "code": "EARLY",
           "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
           "canonical": false
         },
         "predictions": {
-          "gmp_input_pct": 50.09,
-          "total_subscription_x": 1.99,
-          "log_total": 1.095273387402595,
-          "gmp_prediction_pct": 49.72,
-          "subscription_prediction_pct": -2.37,
+          "gmp_input_pct": 51.02,
+          "total_subscription_x": 2.83,
+          "log_total": 1.3428648031925547,
+          "gmp_prediction_pct": 50.71,
+          "subscription_prediction_pct": 1.7,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": 49.72,
-        "ranking_score": 49.72,
-        "signal_conflict": true,
+        "primary_prediction_pct": 50.71,
+        "ranking_score": 50.71,
+        "signal_conflict": false,
         "reason": [
           "GMP model is at or above the +30% Strong Subscribe threshold set at the first prospective manual review.",
-          "Demand model conflicts with GMP; action is retained but confidence is reduced.",
+          "Total-subscription model is neutral/weak.",
           "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision"
         ],
         "training": {
@@ -1162,10 +1173,10 @@
           "source": "IPOMARKET_GMP_TABLE"
         }
       ],
-      "qib_x": 1.69,
-      "nii_x": 8.27,
-      "retail_x": 4.06,
-      "total_x": 4.31,
+      "qib_x": 3.23,
+      "nii_x": 16.1,
+      "retail_x": 5.77,
+      "total_x": 7.3,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -1203,20 +1214,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-18T16:02:00+05:30",
-        "age_minutes": 12.3,
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3,
         "gmp_value": 2.0,
         "gmp_gain_pct": 2.78
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1248,19 +1259,19 @@
         "gmp_latest_pct": 2.78,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 0.9895411936137477,
-        "log_nii": 2.2267833795777636,
-        "log_retail": 1.6213664832993742,
-        "log_total": 1.6695918352538475,
+        "log_qib": 1.4422019930581866,
+        "log_nii": 2.8390784635086144,
+        "log_retail": 1.9125010869241836,
+        "log_total": 2.1162555148025524,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
-        "qib_x_per_hour": 0.03,
-        "nii_x_per_hour": 1.263,
-        "retail_x_per_hour": 0.467,
-        "total_x_per_hour": 0.521
+        "minutes_since_previous": 106.0,
+        "qib_x_per_hour": 0.872,
+        "nii_x_per_hour": 4.433,
+        "retail_x_per_hour": 0.968,
+        "total_x_per_hour": 1.693
       },
       "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
@@ -1278,10 +1289,10 @@
         },
         "predictions": {
           "gmp_input_pct": 2.78,
-          "total_subscription_x": 4.31,
-          "log_total": 1.6695918352538475,
+          "total_subscription_x": 7.3,
+          "log_total": 2.1162555148025524,
           "gmp_prediction_pct": -0.69,
-          "subscription_prediction_pct": 7.07,
+          "subscription_prediction_pct": 14.41,
           "prediction_cap_pct": null
         },
         "primary_prediction_pct": 5.23,
@@ -1289,7 +1300,7 @@
         "signal_conflict": false,
         "reason": [
           "GMP model is below the +5% research threshold.",
-          "Total-subscription model is neutral/weak.",
+          "Total-subscription model is supportive.",
           "POST-2:30 PM — latest research signal; canonical snapshot should be retained"
         ],
         "training": {
@@ -1353,7 +1364,7 @@
       "qib_x": 0.0,
       "nii_x": 0.24,
       "retail_x": 0.07,
-      "total_x": 0.08,
+      "total_x": 0.09,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -1391,18 +1402,18 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-18T16:02:00+05:30",
-        "age_minutes": 12.3
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1437,16 +1448,16 @@
         "log_qib": 0.0,
         "log_nii": 0.2151113796169455,
         "log_retail": 0.06765864847381481,
-        "log_total": 0.07696104113612832,
+        "log_total": 0.08617769624105233,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
+        "minutes_since_previous": 106.0,
         "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.006,
-        "retail_x_per_hour": 0.006,
-        "total_x_per_hour": 0.0
+        "nii_x_per_hour": 0.0,
+        "retail_x_per_hour": 0.0,
+        "total_x_per_hour": 0.006
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -1463,14 +1474,14 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 0.08,
-          "log_total": 0.07696104113612832,
+          "total_subscription_x": 0.09,
+          "log_total": 0.08617769624105233,
           "gmp_prediction_pct": null,
-          "subscription_prediction_pct": -19.1,
+          "subscription_prediction_pct": -18.94,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": -19.1,
-        "ranking_score": -19.1,
+        "primary_prediction_pct": -18.94,
+        "ranking_score": -18.94,
         "signal_conflict": false,
         "reason": [
           "GMP is unavailable and subscription model is below +10%.",
@@ -1534,9 +1545,9 @@
       "gmp_source": null,
       "gmp_trends": [],
       "qib_x": 1.68,
-      "nii_x": 0.83,
-      "retail_x": 0.93,
-      "total_x": 1.1,
+      "nii_x": 0.94,
+      "retail_x": 1.34,
+      "total_x": 1.32,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -1578,14 +1589,14 @@
         "source_kind": "IPOMARKET_GMP_TABLE"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1618,18 +1629,18 @@
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 0.9858167945227653,
-        "log_nii": 0.6043159668533296,
-        "log_retail": 0.6575200029167942,
-        "log_total": 0.7419373447293773,
+        "log_nii": 0.6626879730752367,
+        "log_retail": 0.8501509293696101,
+        "log_total": 0.8415671856782186,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
+        "minutes_since_previous": 106.0,
         "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.317,
-        "retail_x_per_hour": 0.293,
-        "total_x_per_hour": 0.221
+        "nii_x_per_hour": 0.062,
+        "retail_x_per_hour": 0.232,
+        "total_x_per_hour": 0.125
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -1646,7 +1657,7 @@
         },
         "predictions": {
           "gmp_input_pct": null,
-          "total_subscription_x": 1.1,
+          "total_subscription_x": 1.32,
           "log_total": null,
           "gmp_prediction_pct": null,
           "subscription_prediction_pct": null,
@@ -1710,22 +1721,22 @@
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
-      "gmp_value": 6.0,
-      "gmp_gain_pct": 5.0,
+      "gmp_value": 5.0,
+      "gmp_gain_pct": 4.17,
       "gmp_date": "18 December",
       "gmp_source": "https://www.ipomarket.in/gmp",
       "gmp_trends": [
         {
           "date": "18 December",
-          "gmp": "₹6",
-          "gain": "5.00%",
+          "gmp": "₹5",
+          "gain": "4.17%",
           "source": "IPOMARKET_GMP_TABLE"
         }
       ],
-      "qib_x": 31.51,
-      "nii_x": 3.97,
-      "retail_x": 0.14,
-      "total_x": 1.29,
+      "qib_x": 46.29,
+      "nii_x": 4.45,
+      "retail_x": 0.15,
+      "total_x": 1.48,
       "strengths": [],
       "risks": [],
       "about_company": null,
@@ -1763,20 +1774,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-18T16:02:00+05:30",
-        "age_minutes": 12.3,
-        "gmp_value": 6.0,
-        "gmp_gain_pct": 5.0
+        "observed_at_ist": "2026-12-18T17:32:00+05:30",
+        "age_minutes": 28.3,
+        "gmp_value": 5.0,
+        "gmp_gain_pct": 4.17
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+      "subscription_observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-18T16:14:17.444695+05:30",
+        "observed_at_ist": "2026-12-18T18:00:15.868363+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1805,22 +1816,22 @@
         "risks": false
       },
       "features": {
-        "gmp_latest_pct": 5.0,
+        "gmp_latest_pct": 4.17,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
-        "log_qib": 3.481547734315814,
-        "log_nii": 1.6034198401085373,
-        "log_retail": 0.1310282624064041,
-        "log_total": 0.8285518175661483,
+        "log_qib": 3.8562988566557843,
+        "log_nii": 1.6956156086751528,
+        "log_retail": 0.13976194237515868,
+        "log_total": 0.9082585601768908,
         "log_issue_size": null,
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 100.2,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.036,
-        "retail_x_per_hour": 0.012,
-        "total_x_per_hour": 0.018
+        "minutes_since_previous": 106.0,
+        "qib_x_per_hour": 8.368,
+        "nii_x_per_hour": 0.272,
+        "retail_x_per_hour": 0.006,
+        "total_x_per_hour": 0.108
       },
       "is_closing_today": false,
       "would_be_1430_decision_snapshot": false,
@@ -1836,15 +1847,15 @@
           "canonical": false
         },
         "predictions": {
-          "gmp_input_pct": 5.0,
-          "total_subscription_x": 1.29,
-          "log_total": 0.8285518175661483,
-          "gmp_prediction_pct": -7.98,
-          "subscription_prediction_pct": -25.7,
+          "gmp_input_pct": 4.17,
+          "total_subscription_x": 1.48,
+          "log_total": 0.9082585601768908,
+          "gmp_prediction_pct": -8.95,
+          "subscription_prediction_pct": -24.35,
           "prediction_cap_pct": 90.0
         },
-        "primary_prediction_pct": -7.98,
-        "ranking_score": -7.98,
+        "primary_prediction_pct": -8.95,
+        "ranking_score": -8.95,
         "signal_conflict": false,
         "reason": [
           "SME GMP model is below +5%.",
@@ -1912,9 +1923,6 @@
     }
   ],
   "errors": [],
-  "decision_saved_count": 10,
-  "saved_count": 10,
-  "capture_reason": "github_action_refresh_morning",
   "public_filtered_closed_count": 0,
   "public_signal_policy": {
     "version": "public-signal-gate-v1",
