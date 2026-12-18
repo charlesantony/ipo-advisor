@@ -1,6 +1,6 @@
 {
   "version": "listed-tracker-v1",
-  "generated_at_ist": "2026-12-18T23:19:33.312188+05:30",
+  "generated_at_ist": "2026-12-19T03:56:30.507414+05:30",
   "current_prices_as_of_ist": "2026-12-18T16:00:00+05:30",
   "summary": {
     "listed_records": 341,
@@ -10306,9 +10306,7 @@
     "application_size": "IPOMARKETS_MIN_APPLICATION_TABLE"
   },
   "errors": {
-    "security_master": [
-      "NSE_SME_MASTER: TimeoutError: The read operation timed out"
-    ],
+    "security_master": [],
     "current_price": [
       "HTTPError: HTTP Error 429: Too Many Requests",
       "HTTPError: HTTP Error 429: Too Many Requests",
@@ -10322,7 +10320,7 @@
       "HTTPError: HTTP Error 429: Too Many Requests"
     ],
     "nse_bhav": [
-      "https://nsearchives.nseindia.com/emerge/corporates/content/sme18122026.csv: TimeoutError: The read operation timed out",
+      "https://nsearchives.nseindia.com/emerge/corporates/content/sme18122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://archives.nseindia.com/emerge/corporates/content/sme18122026.csv: HTTPError: HTTP Error 404: Not Found"
     ]
   }
