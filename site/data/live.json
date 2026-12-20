@@ -1,12 +1,12 @@
 {
-  "fetched_at_utc": "2026-12-19T21:41:05.509273+00:00",
-  "fetched_at_ist": "2026-12-20T03:11:05.509273+05:30",
+  "fetched_at_utc": "2026-12-20T21:55:31.689619+00:00",
+  "fetched_at_ist": "2026-12-21T03:25:31.689619+05:30",
   "status_filter": "LIVE",
   "type_filter": "ALL",
   "records": [
     {
       "symbol": "CARLINDIA",
-      "type": "Mainboard",
+      "type": "MAINBOARD",
       "name": "Carlsberg India",
       "status": "LIVE",
       "exchanges": null,
@@ -22,15 +22,15 @@
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
-      "gmp_value": 90.0,
-      "gmp_gain_pct": 21.18,
-      "gmp_date": "20 December",
+      "gmp_value": 88.0,
+      "gmp_gain_pct": 20.71,
+      "gmp_date": "21 December",
       "gmp_source": "https://www.ipomarket.in/gmp",
       "gmp_trends": [
         {
-          "date": "20 December",
-          "gmp": "₹90",
-          "gain": "21.18%",
+          "date": "21 December",
+          "gmp": "₹88",
+          "gain": "20.71%",
           "source": "IPOMARKET_GMP_TABLE"
         }
       ],
@@ -43,9 +43,9 @@
       "about_company": null,
       "raw": {
         "symbol": "CARLINDIA",
-        "type": "Mainboard",
+        "type": "MAINBOARD",
         "name": "Carlsberg India",
-        "priceRange": "₹404 – ₹425",
+        "priceRange": "₹404.00 - ₹425.00",
         "lotSize": "35 Shares",
         "status": "LIVE",
         "schedule": {
@@ -75,20 +75,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-20T03:02:00+05:30",
-        "age_minutes": 9.1,
-        "gmp_value": 90.0,
-        "gmp_gain_pct": 21.18
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5,
+        "gmp_value": 88.0,
+        "gmp_gain_pct": 20.71
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -117,7 +117,7 @@
         "risks": false
       },
       "features": {
-        "gmp_latest_pct": 21.18,
+        "gmp_latest_pct": 20.71,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 0.2468600779315258,
@@ -128,13 +128,13 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 1394.6,
+        "minutes_since_previous": 1454.4,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
         "total_x_per_hour": 0.0
       },
-      "is_closing_today": false,
+      "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
@@ -143,25 +143,25 @@
         "action_priority": 4,
         "research_confidence": "MEDIUM",
         "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
           "canonical": false
         },
         "predictions": {
-          "gmp_input_pct": 21.18,
+          "gmp_input_pct": 20.71,
           "total_subscription_x": 2.32,
           "log_total": 1.199964782928397,
-          "gmp_prediction_pct": 18.92,
+          "gmp_prediction_pct": 18.42,
           "subscription_prediction_pct": -0.65,
           "prediction_cap_pct": null
         },
-        "primary_prediction_pct": 18.92,
-        "ranking_score": 18.92,
+        "primary_prediction_pct": 18.42,
+        "ranking_score": 18.42,
         "signal_conflict": true,
         "reason": [
           "GMP model is between +10% and +30%; the IPO remains selected, but below the revised Strong Subscribe tier.",
           "Demand model conflicts with GMP; action is retained but confidence is reduced.",
-          "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision"
+          "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot"
         ],
         "training": {
           "source_year": 2024,
@@ -199,8 +199,8 @@
     },
     {
       "symbol": "ANJALILAB",
-      "type": "Mainboard",
-      "name": "Anjali LabTech",
+      "type": "MAINBOARD",
+      "name": "Anjali Labtech",
       "status": "LIVE",
       "exchanges": null,
       "details_url": null,
@@ -217,11 +217,11 @@
       "ofs_cr": null,
       "gmp_value": 266.0,
       "gmp_gain_pct": 49.35,
-      "gmp_date": "20 December",
+      "gmp_date": "21 December",
       "gmp_source": "https://www.ipomarket.in/gmp",
       "gmp_trends": [
         {
-          "date": "20 December",
+          "date": "21 December",
           "gmp": "₹266",
           "gain": "49.35%",
           "source": "IPOMARKET_GMP_TABLE"
@@ -236,9 +236,9 @@
       "about_company": null,
       "raw": {
         "symbol": "ANJALILAB",
-        "type": "Mainboard",
-        "name": "Anjali LabTech",
-        "priceRange": "₹512 – ₹539",
+        "type": "MAINBOARD",
+        "name": "Anjali Labtech",
+        "priceRange": "₹512.00 - ₹539.00",
         "lotSize": "27 Shares",
         "status": "LIVE",
         "schedule": {
@@ -268,20 +268,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-20T03:02:00+05:30",
-        "age_minutes": 9.1,
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5,
         "gmp_value": 266.0,
         "gmp_gain_pct": 49.35
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -321,7 +321,7 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 1394.6,
+        "minutes_since_previous": 1454.4,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
@@ -391,383 +391,8 @@
       }
     },
     {
-      "symbol": "APPLCONTNR",
-      "type": "Mainboard",
-      "name": "APPL Containers",
-      "status": "LIVE",
-      "exchanges": null,
-      "details_url": null,
-      "drhp_url": null,
-      "rhp_url": null,
-      "start_date": "2026-12-17",
-      "end_date": "2026-12-21",
-      "listing_date": "2026-12-24",
-      "price_low": 774.0,
-      "price_high": 819.0,
-      "lot_size": 18.0,
-      "issue_size_cr": null,
-      "fresh_issue_cr": null,
-      "ofs_cr": null,
-      "gmp_value": 27.0,
-      "gmp_gain_pct": 3.3,
-      "gmp_date": "20 December",
-      "gmp_source": "https://www.ipomarket.in/gmp",
-      "gmp_trends": [
-        {
-          "date": "20 December",
-          "gmp": "₹27",
-          "gain": "3.30%",
-          "source": "IPOMARKET_GMP_TABLE"
-        }
-      ],
-      "qib_x": 10.71,
-      "nii_x": 0.71,
-      "retail_x": 1.04,
-      "total_x": 3.73,
-      "strengths": [],
-      "risks": [],
-      "about_company": null,
-      "raw": {
-        "symbol": "APPLCONTNR",
-        "type": "Mainboard",
-        "name": "APPL Containers",
-        "priceRange": "₹774 – ₹819",
-        "lotSize": "18 Shares",
-        "status": "LIVE",
-        "schedule": {
-          "startDate": "2026-12-17",
-          "endDate": "2026-12-21",
-          "listingDate": "2026-12-24",
-          "upiMandateDeadline": "2026-12-21",
-          "allotmentFinalization": "2026-12-22",
-          "refundInitiation": "2026-12-23",
-          "shareCredit": "2026-12-23",
-          "mandateEndDate": "2027-01-05",
-          "lockInEndDateAnchor50": "2027-01-20",
-          "lockInEndDateAnchorRemaining": "2027-03-21"
-        }
-      },
-      "gmp_fallback_source": "IPOMARKET_GMP_TABLE",
-      "gmp_raw_value": null,
-      "gmp_raw_gain_pct": null,
-      "gmp_status": "VERIFIED",
-      "gmp_validation": {
-        "complete": true,
-        "status": "FALLBACK",
-        "provider_gmp_missing": true,
-        "attempted_sources": [
-          "https://www.ipomarket.in/gmp"
-        ],
-        "errors": [],
-        "source": "https://www.ipomarket.in/gmp",
-        "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-20T03:02:00+05:30",
-        "age_minutes": 9.1,
-        "gmp_value": 27.0,
-        "gmp_gain_pct": 3.3
-      },
-      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
-      "subscription_age_minutes": 0.0,
-      "subscription_validation": {
-        "complete": true,
-        "status": "FALLBACK",
-        "source": "https://groww.in/ipo/subscription",
-        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
-        "age_minutes": 0.0,
-        "provider_subscription_missing": true,
-        "attempted_sources": [
-          "https://groww.in/ipo/subscription"
-        ],
-        "errors": [],
-        "field_sources": {
-          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
-        }
-      },
-      "readiness": {
-        "identity": true,
-        "schedule": true,
-        "price": true,
-        "issue_size": false,
-        "gmp": true,
-        "gmp_history": false,
-        "qib": true,
-        "nii": true,
-        "retail": true,
-        "total_subscription": true,
-        "prospectus": false,
-        "risks": false
-      },
-      "features": {
-        "gmp_latest_pct": 3.3,
-        "gmp_change_1obs": null,
-        "gmp_change_3obs": null,
-        "log_qib": 2.4604431776096263,
-        "log_nii": 0.5364933705145685,
-        "log_retail": 0.712949807856125,
-        "log_total": 1.5539252025038417,
-        "log_issue_size": null,
-        "ofs_ratio": null
-      },
-      "velocity": {
-        "minutes_since_previous": 1394.6,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.0,
-        "retail_x_per_hour": 0.0,
-        "total_x_per_hour": 0.0
-      },
-      "is_closing_today": false,
-      "would_be_1430_decision_snapshot": false,
-      "recommendation": {
-        "policy_version": "research-v1.1",
-        "segment": "MAINBOARD",
-        "action": "AVOID",
-        "action_priority": 2,
-        "research_confidence": "MEDIUM",
-        "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
-          "canonical": false
-        },
-        "predictions": {
-          "gmp_input_pct": 3.3,
-          "total_subscription_x": 3.73,
-          "log_total": 1.5539252025038417,
-          "gmp_prediction_pct": -0.13,
-          "subscription_prediction_pct": 5.17,
-          "prediction_cap_pct": null
-        },
-        "primary_prediction_pct": -0.13,
-        "ranking_score": -0.13,
-        "signal_conflict": false,
-        "reason": [
-          "GMP model is below the +5% research threshold.",
-          "Total-subscription model is neutral/weak.",
-          "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision"
-        ],
-        "training": {
-          "source_year": 2024,
-          "source_rows": 52,
-          "gmp_complete_rows": 25,
-          "subscription_complete_rows": 51
-        },
-        "evidence": {
-          "gmp_ge_10": {
-            "cases": 6,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 31.2,
-            "worst_gain_pct": 12.9
-          },
-          "gmp_ge_20": {
-            "cases": 4,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 37.8,
-            "worst_gain_pct": 20.09
-          },
-          "subscription_ge_20": {
-            "cases": 58,
-            "win_rate_pct": 84.5,
-            "avg_gain_pct": 17.01,
-            "worst_gain_pct": -3.42
-          }
-        },
-        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "public_signal": {
-          "locked": false,
-          "action": "AVOID",
-          "reason": null
-        }
-      }
-    },
-    {
-      "symbol": "UJINPHARMA",
-      "type": "Mainboard",
-      "name": "Ujin Pharma",
-      "status": "LIVE",
-      "exchanges": null,
-      "details_url": null,
-      "drhp_url": null,
-      "rhp_url": null,
-      "start_date": "2026-12-17",
-      "end_date": "2026-12-21",
-      "listing_date": "2026-12-24",
-      "price_low": 145.0,
-      "price_high": 153.0,
-      "lot_size": 90.0,
-      "issue_size_cr": null,
-      "fresh_issue_cr": null,
-      "ofs_cr": null,
-      "gmp_value": null,
-      "gmp_gain_pct": null,
-      "gmp_date": null,
-      "gmp_source": null,
-      "gmp_trends": [],
-      "qib_x": 2.76,
-      "nii_x": 1.85,
-      "retail_x": 0.46,
-      "total_x": 1.41,
-      "strengths": [],
-      "risks": [],
-      "about_company": null,
-      "raw": {
-        "symbol": "UJINPHARMA",
-        "type": "Mainboard",
-        "name": "Ujin Pharma",
-        "priceRange": "₹145 – ₹153",
-        "lotSize": "90 Shares",
-        "status": "LIVE",
-        "schedule": {
-          "startDate": "2026-12-17",
-          "endDate": "2026-12-21",
-          "listingDate": "2026-12-24",
-          "upiMandateDeadline": "2026-12-21",
-          "allotmentFinalization": "2026-12-22",
-          "refundInitiation": "2026-12-23",
-          "shareCredit": "2026-12-23",
-          "mandateEndDate": "2027-01-05",
-          "lockInEndDateAnchor50": "2027-01-20",
-          "lockInEndDateAnchorRemaining": "2027-03-21"
-        }
-      },
-      "gmp_fallback_source": null,
-      "gmp_raw_value": null,
-      "gmp_raw_gain_pct": null,
-      "gmp_status": "FETCH_INCOMPLETE",
-      "gmp_validation": {
-        "complete": false,
-        "status": "INCOMPLETE",
-        "provider_gmp_missing": true,
-        "attempted_sources": [
-          "https://www.ipomarket.in/gmp"
-        ],
-        "errors": [
-          "ValueError: GMP percentage or estimated price mismatch"
-        ],
-        "source": "https://www.ipomarket.in/gmp",
-        "source_kind": "IPOMARKET_GMP_TABLE"
-      },
-      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
-      "subscription_age_minutes": 0.0,
-      "subscription_validation": {
-        "complete": true,
-        "status": "FALLBACK",
-        "source": "https://groww.in/ipo/subscription",
-        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
-        "age_minutes": 0.0,
-        "provider_subscription_missing": true,
-        "attempted_sources": [
-          "https://groww.in/ipo/subscription"
-        ],
-        "errors": [],
-        "field_sources": {
-          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
-        }
-      },
-      "readiness": {
-        "identity": true,
-        "schedule": true,
-        "price": true,
-        "issue_size": false,
-        "gmp": false,
-        "gmp_history": false,
-        "qib": true,
-        "nii": true,
-        "retail": true,
-        "total_subscription": true,
-        "prospectus": false,
-        "risks": false
-      },
-      "features": {
-        "gmp_latest_pct": null,
-        "gmp_change_1obs": null,
-        "gmp_change_3obs": null,
-        "log_qib": 1.324418957401803,
-        "log_nii": 1.0473189942805592,
-        "log_retail": 0.3784364357202451,
-        "log_total": 0.8796267475025636,
-        "log_issue_size": null,
-        "ofs_ratio": null
-      },
-      "velocity": {
-        "minutes_since_previous": 1394.6,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.0,
-        "retail_x_per_hour": 0.0,
-        "total_x_per_hour": 0.0
-      },
-      "is_closing_today": false,
-      "would_be_1430_decision_snapshot": false,
-      "recommendation": {
-        "policy_version": "research-v1.1",
-        "segment": "MAINBOARD",
-        "action": "LOCKED",
-        "action_priority": 0,
-        "research_confidence": null,
-        "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
-          "canonical": false
-        },
-        "predictions": {
-          "gmp_input_pct": null,
-          "total_subscription_x": 1.41,
-          "log_total": null,
-          "gmp_prediction_pct": null,
-          "subscription_prediction_pct": null,
-          "prediction_cap_pct": null
-        },
-        "primary_prediction_pct": null,
-        "ranking_score": -999.0,
-        "signal_conflict": false,
-        "reason": [
-          "Relevant data not available."
-        ],
-        "training": {
-          "source_year": 2024,
-          "source_rows": 52,
-          "gmp_complete_rows": 25,
-          "subscription_complete_rows": 51
-        },
-        "evidence": {
-          "gmp_ge_10": {
-            "cases": 6,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 31.2,
-            "worst_gain_pct": 12.9
-          },
-          "gmp_ge_20": {
-            "cases": 4,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 37.8,
-            "worst_gain_pct": 20.09
-          },
-          "subscription_ge_20": {
-            "cases": 58,
-            "win_rate_pct": 84.5,
-            "avg_gain_pct": 17.01,
-            "worst_gain_pct": -3.42
-          }
-        },
-        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "public_signal": {
-          "locked": true,
-          "action": "LOCKED",
-          "reason": "RELEVANT_DATA_NOT_AVAILABLE"
-        }
-      }
-    },
-    {
       "symbol": "NDRINVIT",
-      "type": "Mainboard",
+      "type": "MAINBOARD",
       "name": "NDR InvIT Trust",
       "status": "LIVE",
       "exchanges": null,
@@ -797,9 +422,9 @@
       "about_company": null,
       "raw": {
         "symbol": "NDRINVIT",
-        "type": "Mainboard",
+        "type": "MAINBOARD",
         "name": "NDR InvIT Trust",
-        "priceRange": "₹144 – ₹145",
+        "priceRange": "₹144.00 - ₹145.00",
         "lotSize": "103 Shares",
         "status": "LIVE",
         "schedule": {
@@ -829,18 +454,18 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-20T03:02:00+05:30",
-        "age_minutes": 9.1
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -880,7 +505,7 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 1394.6,
+        "minutes_since_previous": 1454.4,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
@@ -949,8 +574,394 @@
       }
     },
     {
+      "symbol": "APPLCONTNR",
+      "type": "MAINBOARD",
+      "name": "Appl Containers",
+      "status": "LIVE",
+      "exchanges": null,
+      "details_url": null,
+      "drhp_url": null,
+      "rhp_url": null,
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-21",
+      "listing_date": "2026-12-24",
+      "price_low": 774.0,
+      "price_high": 819.0,
+      "lot_size": 18.0,
+      "issue_size_cr": null,
+      "fresh_issue_cr": null,
+      "ofs_cr": null,
+      "gmp_value": 30.0,
+      "gmp_gain_pct": 3.66,
+      "gmp_date": "21 December",
+      "gmp_source": "https://www.ipomarket.in/gmp",
+      "gmp_trends": [
+        {
+          "date": "21 December",
+          "gmp": "₹30",
+          "gain": "3.66%",
+          "source": "IPOMARKET_GMP_TABLE"
+        }
+      ],
+      "qib_x": 10.71,
+      "nii_x": 0.71,
+      "retail_x": 1.04,
+      "total_x": 3.73,
+      "strengths": [],
+      "risks": [],
+      "about_company": null,
+      "raw": {
+        "symbol": "APPLCONTNR",
+        "type": "MAINBOARD",
+        "name": "Appl Containers",
+        "priceRange": "₹774.00 - ₹819.00",
+        "lotSize": "18 Shares",
+        "status": "LIVE",
+        "schedule": {
+          "startDate": "2026-12-17",
+          "endDate": "2026-12-21",
+          "listingDate": "2026-12-24",
+          "upiMandateDeadline": "2026-12-21",
+          "allotmentFinalization": "2026-12-22",
+          "refundInitiation": "2026-12-23",
+          "shareCredit": "2026-12-23",
+          "mandateEndDate": "2027-01-05",
+          "lockInEndDateAnchor50": "2027-01-20",
+          "lockInEndDateAnchorRemaining": "2027-03-21"
+        }
+      },
+      "gmp_fallback_source": "IPOMARKET_GMP_TABLE",
+      "gmp_raw_value": null,
+      "gmp_raw_gain_pct": null,
+      "gmp_status": "VERIFIED",
+      "gmp_validation": {
+        "complete": true,
+        "status": "FALLBACK",
+        "provider_gmp_missing": true,
+        "attempted_sources": [
+          "https://www.ipomarket.in/gmp"
+        ],
+        "errors": [],
+        "source": "https://www.ipomarket.in/gmp",
+        "source_kind": "IPOMARKET_GMP_TABLE",
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5,
+        "gmp_value": 30.0,
+        "gmp_gain_pct": 3.66
+      },
+      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
+      "subscription_age_minutes": 0.0,
+      "subscription_validation": {
+        "complete": true,
+        "status": "FALLBACK",
+        "source": "https://groww.in/ipo/subscription",
+        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
+        "age_minutes": 0.0,
+        "provider_subscription_missing": true,
+        "attempted_sources": [
+          "https://groww.in/ipo/subscription"
+        ],
+        "errors": [],
+        "field_sources": {
+          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
+        }
+      },
+      "readiness": {
+        "identity": true,
+        "schedule": true,
+        "price": true,
+        "issue_size": false,
+        "gmp": true,
+        "gmp_history": false,
+        "qib": true,
+        "nii": true,
+        "retail": true,
+        "total_subscription": true,
+        "prospectus": false,
+        "risks": false
+      },
+      "features": {
+        "gmp_latest_pct": 3.66,
+        "gmp_change_1obs": null,
+        "gmp_change_3obs": null,
+        "log_qib": 2.4604431776096263,
+        "log_nii": 0.5364933705145685,
+        "log_retail": 0.712949807856125,
+        "log_total": 1.5539252025038417,
+        "log_issue_size": null,
+        "ofs_ratio": null
+      },
+      "velocity": {
+        "minutes_since_previous": 1454.4,
+        "qib_x_per_hour": 0.0,
+        "nii_x_per_hour": 0.0,
+        "retail_x_per_hour": 0.0,
+        "total_x_per_hour": 0.0
+      },
+      "is_closing_today": true,
+      "would_be_1430_decision_snapshot": false,
+      "recommendation": {
+        "policy_version": "research-v1.1",
+        "segment": "MAINBOARD",
+        "action": "AVOID",
+        "action_priority": 2,
+        "research_confidence": "MEDIUM",
+        "finality": {
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
+          "canonical": false
+        },
+        "predictions": {
+          "gmp_input_pct": 3.66,
+          "total_subscription_x": 3.73,
+          "log_total": 1.5539252025038417,
+          "gmp_prediction_pct": 0.25,
+          "subscription_prediction_pct": 5.17,
+          "prediction_cap_pct": null
+        },
+        "primary_prediction_pct": 0.25,
+        "ranking_score": 0.25,
+        "signal_conflict": false,
+        "reason": [
+          "GMP model is below the +5% research threshold.",
+          "Total-subscription model is neutral/weak.",
+          "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot"
+        ],
+        "training": {
+          "source_year": 2024,
+          "source_rows": 52,
+          "gmp_complete_rows": 25,
+          "subscription_complete_rows": 51
+        },
+        "evidence": {
+          "gmp_ge_10": {
+            "cases": 6,
+            "win_rate_pct": 100.0,
+            "avg_gain_pct": 31.2,
+            "worst_gain_pct": 12.9
+          },
+          "gmp_ge_20": {
+            "cases": 4,
+            "win_rate_pct": 100.0,
+            "avg_gain_pct": 37.8,
+            "worst_gain_pct": 20.09
+          },
+          "subscription_ge_20": {
+            "cases": 58,
+            "win_rate_pct": 84.5,
+            "avg_gain_pct": 17.01,
+            "worst_gain_pct": -3.42
+          }
+        },
+        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
+        "public_signal": {
+          "locked": false,
+          "action": "AVOID",
+          "reason": null
+        }
+      }
+    },
+    {
+      "symbol": "UJINPHARMA",
+      "type": "MAINBOARD",
+      "name": "Ujin Pharma",
+      "status": "LIVE",
+      "exchanges": null,
+      "details_url": null,
+      "drhp_url": null,
+      "rhp_url": null,
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-21",
+      "listing_date": "2026-12-24",
+      "price_low": 145.0,
+      "price_high": 153.0,
+      "lot_size": 90.0,
+      "issue_size_cr": null,
+      "fresh_issue_cr": null,
+      "ofs_cr": null,
+      "gmp_value": 6.0,
+      "gmp_gain_pct": 3.92,
+      "gmp_date": "21 December",
+      "gmp_source": "https://www.ipomarket.in/gmp",
+      "gmp_trends": [
+        {
+          "date": "21 December",
+          "gmp": "₹6",
+          "gain": "3.92%",
+          "source": "IPOMARKET_GMP_TABLE"
+        }
+      ],
+      "qib_x": 2.76,
+      "nii_x": 1.85,
+      "retail_x": 0.46,
+      "total_x": 1.41,
+      "strengths": [],
+      "risks": [],
+      "about_company": null,
+      "raw": {
+        "symbol": "UJINPHARMA",
+        "type": "MAINBOARD",
+        "name": "Ujin Pharma",
+        "priceRange": "₹145.00 - ₹153.00",
+        "lotSize": "90 Shares",
+        "status": "LIVE",
+        "schedule": {
+          "startDate": "2026-12-17",
+          "endDate": "2026-12-21",
+          "listingDate": "2026-12-24",
+          "upiMandateDeadline": "2026-12-21",
+          "allotmentFinalization": "2026-12-22",
+          "refundInitiation": "2026-12-23",
+          "shareCredit": "2026-12-23",
+          "mandateEndDate": "2027-01-05",
+          "lockInEndDateAnchor50": "2027-01-20",
+          "lockInEndDateAnchorRemaining": "2027-03-21"
+        }
+      },
+      "gmp_fallback_source": "IPOMARKET_GMP_TABLE",
+      "gmp_raw_value": null,
+      "gmp_raw_gain_pct": null,
+      "gmp_status": "VERIFIED",
+      "gmp_validation": {
+        "complete": true,
+        "status": "FALLBACK",
+        "provider_gmp_missing": true,
+        "attempted_sources": [
+          "https://www.ipomarket.in/gmp"
+        ],
+        "errors": [],
+        "source": "https://www.ipomarket.in/gmp",
+        "source_kind": "IPOMARKET_GMP_TABLE",
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5,
+        "gmp_value": 6.0,
+        "gmp_gain_pct": 3.92
+      },
+      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
+      "subscription_age_minutes": 0.0,
+      "subscription_validation": {
+        "complete": true,
+        "status": "FALLBACK",
+        "source": "https://groww.in/ipo/subscription",
+        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
+        "age_minutes": 0.0,
+        "provider_subscription_missing": true,
+        "attempted_sources": [
+          "https://groww.in/ipo/subscription"
+        ],
+        "errors": [],
+        "field_sources": {
+          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
+          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
+        }
+      },
+      "readiness": {
+        "identity": true,
+        "schedule": true,
+        "price": true,
+        "issue_size": false,
+        "gmp": true,
+        "gmp_history": false,
+        "qib": true,
+        "nii": true,
+        "retail": true,
+        "total_subscription": true,
+        "prospectus": false,
+        "risks": false
+      },
+      "features": {
+        "gmp_latest_pct": 3.92,
+        "gmp_change_1obs": null,
+        "gmp_change_3obs": null,
+        "log_qib": 1.324418957401803,
+        "log_nii": 1.0473189942805592,
+        "log_retail": 0.3784364357202451,
+        "log_total": 0.8796267475025636,
+        "log_issue_size": null,
+        "ofs_ratio": null
+      },
+      "velocity": {
+        "minutes_since_previous": 1454.4,
+        "qib_x_per_hour": 0.0,
+        "nii_x_per_hour": 0.0,
+        "retail_x_per_hour": 0.0,
+        "total_x_per_hour": 0.0
+      },
+      "is_closing_today": true,
+      "would_be_1430_decision_snapshot": false,
+      "recommendation": {
+        "policy_version": "research-v1.1",
+        "segment": "MAINBOARD",
+        "action": "AVOID",
+        "action_priority": 2,
+        "research_confidence": "MEDIUM",
+        "finality": {
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
+          "canonical": false
+        },
+        "predictions": {
+          "gmp_input_pct": 3.92,
+          "total_subscription_x": 1.41,
+          "log_total": 0.8796267475025636,
+          "gmp_prediction_pct": 0.53,
+          "subscription_prediction_pct": -5.91,
+          "prediction_cap_pct": null
+        },
+        "primary_prediction_pct": 0.53,
+        "ranking_score": 0.53,
+        "signal_conflict": false,
+        "reason": [
+          "GMP model is below the +5% research threshold.",
+          "Total-subscription model is neutral/weak.",
+          "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot"
+        ],
+        "training": {
+          "source_year": 2024,
+          "source_rows": 52,
+          "gmp_complete_rows": 25,
+          "subscription_complete_rows": 51
+        },
+        "evidence": {
+          "gmp_ge_10": {
+            "cases": 6,
+            "win_rate_pct": 100.0,
+            "avg_gain_pct": 31.2,
+            "worst_gain_pct": 12.9
+          },
+          "gmp_ge_20": {
+            "cases": 4,
+            "win_rate_pct": 100.0,
+            "avg_gain_pct": 37.8,
+            "worst_gain_pct": 20.09
+          },
+          "subscription_ge_20": {
+            "cases": 58,
+            "win_rate_pct": 84.5,
+            "avg_gain_pct": 17.01,
+            "worst_gain_pct": -3.42
+          }
+        },
+        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
+        "public_signal": {
+          "locked": false,
+          "action": "AVOID",
+          "reason": null
+        }
+      }
+    },
+    {
       "symbol": "HOTELPOLO",
-      "type": "Mainboard",
+      "type": "MAINBOARD",
       "name": "Hotel Polo Towers",
       "status": "LIVE",
       "exchanges": null,
@@ -980,9 +991,9 @@
       "about_company": null,
       "raw": {
         "symbol": "HOTELPOLO",
-        "type": "Mainboard",
+        "type": "MAINBOARD",
         "name": "Hotel Polo Towers",
-        "priceRange": "₹255 – ₹268",
+        "priceRange": "₹255.00 - ₹268.00",
         "lotSize": "55 Shares",
         "status": "LIVE",
         "schedule": {
@@ -1012,18 +1023,18 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-20T03:02:00+05:30",
-        "age_minutes": 9.1
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1063,13 +1074,13 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 1394.6,
+        "minutes_since_previous": 1454.4,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
         "total_x_per_hour": 0.0
       },
-      "is_closing_today": false,
+      "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
@@ -1078,8 +1089,8 @@
         "action_priority": 2,
         "research_confidence": "LOW",
         "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
           "canonical": false
         },
         "predictions": {
@@ -1095,7 +1106,7 @@
         "signal_conflict": false,
         "reason": [
           "GMP is unavailable and subscription model is below +10%.",
-          "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision"
+          "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot"
         ],
         "training": {
           "source_year": 2024,
@@ -1151,11 +1162,11 @@
       "ofs_cr": null,
       "gmp_value": 1.0,
       "gmp_gain_pct": 1.33,
-      "gmp_date": "20 December",
+      "gmp_date": "21 December",
       "gmp_source": "https://www.ipomarket.in/gmp",
       "gmp_trends": [
         {
-          "date": "20 December",
+          "date": "21 December",
           "gmp": "₹1",
           "gain": "1.33%",
           "source": "IPOMARKET_GMP_TABLE"
@@ -1172,7 +1183,7 @@
         "symbol": "APARADVT",
         "type": "SME",
         "name": "Apar Advertisers",
-        "priceRange": "₹71 – ₹75",
+        "priceRange": "₹71.00 - ₹75.00",
         "lotSize": "1600 Shares",
         "status": "LIVE",
         "schedule": {
@@ -1202,20 +1213,20 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-20T03:02:00+05:30",
-        "age_minutes": 9.1,
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5,
         "gmp_value": 1.0,
         "gmp_gain_pct": 1.33
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1255,7 +1266,7 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 1394.6,
+        "minutes_since_previous": 1454.4,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
@@ -1324,6 +1335,181 @@
       }
     },
     {
+      "symbol": "NEPTUNE",
+      "type": "SME",
+      "name": "Neptune Holidays",
+      "status": "LIVE",
+      "exchanges": null,
+      "details_url": null,
+      "drhp_url": null,
+      "rhp_url": null,
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-23",
+      "listing_date": "2026-12-29",
+      "price_low": 68.0,
+      "price_high": 72.0,
+      "lot_size": 1600.0,
+      "issue_size_cr": null,
+      "fresh_issue_cr": null,
+      "ofs_cr": null,
+      "gmp_value": null,
+      "gmp_gain_pct": null,
+      "gmp_date": null,
+      "gmp_source": "https://www.ipomarket.in/gmp",
+      "gmp_trends": [],
+      "qib_x": null,
+      "nii_x": null,
+      "retail_x": null,
+      "total_x": null,
+      "strengths": [],
+      "risks": [],
+      "about_company": null,
+      "raw": {
+        "symbol": "NEPTUNE",
+        "type": "SME",
+        "name": "Neptune Holidays",
+        "priceRange": "₹68.00 - ₹72.00",
+        "lotSize": "1600 Shares",
+        "status": "LIVE",
+        "schedule": {
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-23",
+          "listingDate": "2026-12-29",
+          "upiMandateDeadline": "2026-12-23",
+          "allotmentFinalization": "2026-12-24",
+          "refundInitiation": "2026-12-28",
+          "shareCredit": "2026-12-28",
+          "mandateEndDate": "2027-01-07",
+          "lockInEndDateAnchor50": "2027-01-22",
+          "lockInEndDateAnchorRemaining": "2027-03-23"
+        }
+      },
+      "gmp_fallback_source": null,
+      "gmp_raw_value": 0.0,
+      "gmp_raw_gain_pct": 0.0,
+      "gmp_status": "NOT_AVAILABLE",
+      "gmp_validation": {
+        "complete": true,
+        "status": "ZERO_UNVERIFIED",
+        "provider_gmp_missing": true,
+        "attempted_sources": [
+          "https://www.ipomarket.in/gmp"
+        ],
+        "errors": [],
+        "source": "https://www.ipomarket.in/gmp",
+        "source_kind": "IPOMARKET_GMP_TABLE",
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5
+      },
+      "subscription_validation": {
+        "complete": false,
+        "status": "INCOMPLETE",
+        "source": null,
+        "source_kind": null,
+        "observed_at_ist": null,
+        "age_minutes": null,
+        "provider_subscription_missing": true,
+        "attempted_sources": [
+          "https://groww.in/ipo/subscription",
+          "https://www.nseindia.com/api/ipo-current-issue"
+        ],
+        "errors": [],
+        "field_sources": {}
+      },
+      "readiness": {
+        "identity": true,
+        "schedule": true,
+        "price": true,
+        "issue_size": false,
+        "gmp": false,
+        "gmp_history": false,
+        "qib": false,
+        "nii": false,
+        "retail": false,
+        "total_subscription": false,
+        "prospectus": false,
+        "risks": false
+      },
+      "features": {
+        "gmp_latest_pct": null,
+        "gmp_change_1obs": null,
+        "gmp_change_3obs": null,
+        "log_qib": null,
+        "log_nii": null,
+        "log_retail": null,
+        "log_total": null,
+        "log_issue_size": null,
+        "ofs_ratio": null
+      },
+      "velocity": {
+        "minutes_since_previous": null,
+        "qib_x_per_hour": null,
+        "nii_x_per_hour": null,
+        "retail_x_per_hour": null,
+        "total_x_per_hour": null
+      },
+      "is_closing_today": false,
+      "would_be_1430_decision_snapshot": false,
+      "recommendation": {
+        "policy_version": "research-v1.1",
+        "segment": "SME",
+        "action": "LOCKED",
+        "action_priority": 0,
+        "research_confidence": null,
+        "finality": {
+          "code": "EARLY",
+          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "canonical": false
+        },
+        "predictions": {
+          "gmp_input_pct": null,
+          "total_subscription_x": null,
+          "log_total": null,
+          "gmp_prediction_pct": null,
+          "subscription_prediction_pct": null,
+          "prediction_cap_pct": 90.0
+        },
+        "primary_prediction_pct": null,
+        "ranking_score": -999.0,
+        "signal_conflict": false,
+        "reason": [
+          "Relevant data not available."
+        ],
+        "training": {
+          "source_year": 2024,
+          "source_rows": 97,
+          "gmp_complete_rows": 25,
+          "subscription_complete_rows": 97
+        },
+        "evidence": {
+          "gmp_ge_10": {
+            "cases": 7,
+            "win_rate_pct": 85.7,
+            "avg_gain_pct": 55.18,
+            "worst_gain_pct": -20.0
+          },
+          "gmp_ge_20": {
+            "cases": 4,
+            "win_rate_pct": 100.0,
+            "avg_gain_pct": 90.0,
+            "worst_gain_pct": 90.0
+          },
+          "subscription_ge_20": {
+            "cases": 86,
+            "win_rate_pct": 88.4,
+            "avg_gain_pct": 37.22,
+            "worst_gain_pct": -20.0
+          }
+        },
+        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
+        "public_signal": {
+          "locked": true,
+          "action": "LOCKED",
+          "reason": "RELEVANT_DATA_NOT_AVAILABLE"
+        }
+      }
+    },
+    {
       "symbol": "HARITIND",
       "type": "SME",
       "name": "Harit Industries",
@@ -1341,18 +1527,11 @@
       "issue_size_cr": null,
       "fresh_issue_cr": null,
       "ofs_cr": null,
-      "gmp_value": 1.0,
-      "gmp_gain_pct": 0.83,
-      "gmp_date": "20 December",
+      "gmp_value": null,
+      "gmp_gain_pct": null,
+      "gmp_date": null,
       "gmp_source": "https://www.ipomarket.in/gmp",
-      "gmp_trends": [
-        {
-          "date": "20 December",
-          "gmp": "₹1",
-          "gain": "0.83%",
-          "source": "IPOMARKET_GMP_TABLE"
-        }
-      ],
+      "gmp_trends": [],
       "qib_x": 46.29,
       "nii_x": 4.55,
       "retail_x": 0.15,
@@ -1364,7 +1543,7 @@
         "symbol": "HARITIND",
         "type": "SME",
         "name": "Harit Industries",
-        "priceRange": "₹114 – ₹120",
+        "priceRange": "₹114.00 - ₹120.00",
         "lotSize": "1200 Shares",
         "status": "LIVE",
         "schedule": {
@@ -1380,13 +1559,13 @@
           "lockInEndDateAnchorRemaining": "2027-03-21"
         }
       },
-      "gmp_fallback_source": "IPOMARKET_GMP_TABLE",
-      "gmp_raw_value": null,
-      "gmp_raw_gain_pct": null,
-      "gmp_status": "VERIFIED",
+      "gmp_fallback_source": null,
+      "gmp_raw_value": 0.0,
+      "gmp_raw_gain_pct": 0.0,
+      "gmp_status": "NOT_AVAILABLE",
       "gmp_validation": {
         "complete": true,
-        "status": "FALLBACK",
+        "status": "ZERO_UNVERIFIED",
         "provider_gmp_missing": true,
         "attempted_sources": [
           "https://www.ipomarket.in/gmp"
@@ -1394,20 +1573,18 @@
         "errors": [],
         "source": "https://www.ipomarket.in/gmp",
         "source_kind": "IPOMARKET_GMP_TABLE",
-        "observed_at_ist": "2026-12-20T03:02:00+05:30",
-        "age_minutes": 9.1,
-        "gmp_value": 1.0,
-        "gmp_gain_pct": 0.83
+        "observed_at_ist": "2026-12-21T03:02:00+05:30",
+        "age_minutes": 23.5
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+      "subscription_observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-20T03:11:05.509273+05:30",
+        "observed_at_ist": "2026-12-21T03:25:31.689619+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -1426,7 +1603,7 @@
         "schedule": true,
         "price": true,
         "issue_size": false,
-        "gmp": true,
+        "gmp": false,
         "gmp_history": false,
         "qib": true,
         "nii": true,
@@ -1436,7 +1613,7 @@
         "risks": false
       },
       "features": {
-        "gmp_latest_pct": 0.83,
+        "gmp_latest_pct": null,
         "gmp_change_1obs": null,
         "gmp_change_3obs": null,
         "log_qib": 3.8562988566557843,
@@ -1447,39 +1624,39 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 1394.6,
+        "minutes_since_previous": 1454.4,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
         "total_x_per_hour": 0.0
       },
-      "is_closing_today": false,
+      "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
         "segment": "SME",
         "action": "AVOID",
         "action_priority": 2,
-        "research_confidence": "MEDIUM",
+        "research_confidence": "LOW",
         "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
           "canonical": false
         },
         "predictions": {
-          "gmp_input_pct": 0.83,
+          "gmp_input_pct": null,
           "total_subscription_x": 1.51,
           "log_total": 0.9202827531436926,
-          "gmp_prediction_pct": -12.88,
+          "gmp_prediction_pct": null,
           "subscription_prediction_pct": -24.14,
           "prediction_cap_pct": 90.0
         },
-        "primary_prediction_pct": -12.88,
-        "ranking_score": -12.88,
+        "primary_prediction_pct": -24.14,
+        "ranking_score": -24.14,
         "signal_conflict": false,
         "reason": [
-          "SME GMP model is below +5%.",
-          "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision"
+          "GMP is unavailable and subscription model is below +10%.",
+          "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot"
         ],
         "training": {
           "source_year": 2024,
@@ -1524,7 +1701,7 @@
       "api_status": "success",
       "api_status_code": 200,
       "message": "IPO details fetched successfully",
-      "response_bytes": 2884,
+      "response_bytes": 2908,
       "rate_remaining_endpoint": "119",
       "rate_remaining_global": "239",
       "count": 6
@@ -1536,15 +1713,15 @@
       "api_status": "success",
       "api_status_code": 200,
       "message": "IPO details fetched successfully",
-      "response_bytes": 1015,
+      "response_bytes": 1487,
       "rate_remaining_endpoint": "119",
       "rate_remaining_global": "239",
-      "count": 2
+      "count": 3
     }
   ],
   "errors": [],
-  "decision_saved_count": 8,
-  "saved_count": 8,
+  "decision_saved_count": 9,
+  "saved_count": 9,
   "capture_reason": "github_action_refresh_rollover",
   "public_filtered_closed_count": 0,
   "public_signal_policy": {

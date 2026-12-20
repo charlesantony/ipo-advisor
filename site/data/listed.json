@@ -1,6 +1,6 @@
 {
   "version": "listed-tracker-v1",
-  "generated_at_ist": "2026-12-20T03:11:08.382316+05:30",
+  "generated_at_ist": "2026-12-21T03:25:36.674899+05:30",
   "current_prices_as_of_ist": "2026-12-18T16:00:00+05:30",
   "summary": {
     "listed_records": 341,
@@ -10306,7 +10306,9 @@
     "application_size": "IPOMARKETS_MIN_APPLICATION_TABLE"
   },
   "errors": {
-    "security_master": [],
+    "security_master": [
+      "2026-12-21: empty BSE bhavcopy"
+    ],
     "current_price": [
       "HTTPError: HTTP Error 429: Too Many Requests",
       "HTTPError: HTTP Error 429: Too Many Requests",
@@ -10320,6 +10322,10 @@
       "HTTPError: HTTP Error 429: Too Many Requests"
     ],
     "nse_bhav": [
+      "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_21122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/products/content/sec_bhavdata_full_21122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://nsearchives.nseindia.com/emerge/corporates/content/sme21122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/emerge/corporates/content/sme21122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://nsearchives.nseindia.com/emerge/corporates/content/sme18122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://archives.nseindia.com/emerge/corporates/content/sme18122026.csv: HTTPError: HTTP Error 404: Not Found"
     ]
