@@ -1,6 +1,6 @@
 {
-  "fetched_at_utc": "2026-12-23T18:04:51.503648+00:00",
-  "fetched_at_ist": "2026-12-23T23:34:51.503648+05:30",
+  "fetched_at_utc": "2026-12-23T19:14:55.164389+00:00",
+  "fetched_at_ist": "2026-12-24T00:44:55.164389+05:30",
   "status_filter": "LIVE",
   "type_filter": "ALL",
   "records": [
@@ -72,14 +72,14 @@
         "source_kind": "IPOMARKET_GMP_TABLE"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
+      "subscription_observed_at_ist": "2026-12-24T00:44:55.164389+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
+        "observed_at_ist": "2026-12-24T00:44:55.164389+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -119,13 +119,13 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 33.9,
+        "minutes_since_previous": 70.1,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
         "total_x_per_hour": 0.0
       },
-      "is_closing_today": false,
+      "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
@@ -134,8 +134,8 @@
         "action_priority": 0,
         "research_confidence": null,
         "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
           "canonical": false
         },
         "predictions": {
@@ -254,14 +254,14 @@
         "source_kind": "IPOMARKET_GMP_TABLE"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
+      "subscription_observed_at_ist": "2026-12-24T00:44:55.164389+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
+        "observed_at_ist": "2026-12-24T00:44:55.164389+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -301,13 +301,13 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 33.9,
+        "minutes_since_previous": 70.1,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
         "total_x_per_hour": 0.0
       },
-      "is_closing_today": false,
+      "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
@@ -316,8 +316,8 @@
         "action_priority": 0,
         "research_confidence": null,
         "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
           "canonical": false
         },
         "predictions": {
@@ -436,14 +436,14 @@
         "source_kind": "IPOMARKET_GMP_TABLE"
       },
       "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
+      "subscription_observed_at_ist": "2026-12-24T00:44:55.164389+05:30",
       "subscription_age_minutes": 0.0,
       "subscription_validation": {
         "complete": true,
         "status": "FALLBACK",
         "source": "https://groww.in/ipo/subscription",
         "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
+        "observed_at_ist": "2026-12-24T00:44:55.164389+05:30",
         "age_minutes": 0.0,
         "provider_subscription_missing": true,
         "attempted_sources": [
@@ -483,13 +483,13 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 33.9,
+        "minutes_since_previous": 70.1,
         "qib_x_per_hour": 0.0,
         "nii_x_per_hour": 0.0,
         "retail_x_per_hour": 0.0,
         "total_x_per_hour": 0.0
       },
-      "is_closing_today": false,
+      "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
@@ -498,8 +498,8 @@
         "action_priority": 0,
         "research_confidence": null,
         "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
           "canonical": false
         },
         "predictions": {
@@ -543,374 +543,6 @@
           }
         },
         "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "public_signal": {
-          "locked": true,
-          "action": "LOCKED",
-          "reason": "RELEVANT_DATA_NOT_AVAILABLE"
-        }
-      }
-    },
-    {
-      "symbol": "ECOFUEL",
-      "type": "SME",
-      "name": "Eco Fuel Systems (India)",
-      "status": "LIVE",
-      "exchanges": null,
-      "details_url": null,
-      "drhp_url": null,
-      "rhp_url": null,
-      "start_date": "2026-12-21",
-      "end_date": "2026-12-23",
-      "listing_date": "2026-12-29",
-      "price_low": 102.0,
-      "price_high": 108.0,
-      "lot_size": 1200.0,
-      "issue_size_cr": null,
-      "fresh_issue_cr": null,
-      "ofs_cr": null,
-      "gmp_value": null,
-      "gmp_gain_pct": null,
-      "gmp_date": null,
-      "gmp_source": null,
-      "gmp_trends": [],
-      "qib_x": 4.35,
-      "nii_x": 2.59,
-      "retail_x": 4.4,
-      "total_x": 3.71,
-      "strengths": [],
-      "risks": [],
-      "about_company": null,
-      "raw": {
-        "symbol": "ECOFUEL",
-        "type": "SME",
-        "name": "Eco Fuel Systems (India)",
-        "priceRange": "₹102 – ₹108",
-        "lotSize": "1200",
-        "status": "LIVE",
-        "schedule": {
-          "startDate": "2026-12-21",
-          "endDate": "2026-12-23",
-          "listingDate": "2026-12-29",
-          "upiMandateDeadline": "2026-12-23",
-          "allotmentFinalization": "2026-12-24",
-          "refundInitiation": "2026-12-28",
-          "shareCredit": "2026-12-28",
-          "mandateEndDate": "2027-01-07",
-          "lockInEndDateAnchor50": "2027-01-22",
-          "lockInEndDateAnchorRemaining": "2027-03-23"
-        }
-      },
-      "gmp_fallback_source": null,
-      "gmp_raw_value": null,
-      "gmp_raw_gain_pct": null,
-      "gmp_status": "FETCH_INCOMPLETE",
-      "gmp_validation": {
-        "complete": false,
-        "status": "INCOMPLETE",
-        "provider_gmp_missing": true,
-        "attempted_sources": [
-          "https://www.ipomarket.in/gmp"
-        ],
-        "errors": [
-          "ValueError: GMP source timestamp stale or future: 2026-12-22T19:32:00+05:30"
-        ],
-        "source": "https://www.ipomarket.in/gmp",
-        "source_kind": "IPOMARKET_GMP_TABLE"
-      },
-      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
-      "subscription_age_minutes": 0.0,
-      "subscription_validation": {
-        "complete": true,
-        "status": "FALLBACK",
-        "source": "https://groww.in/ipo/subscription",
-        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
-        "age_minutes": 0.0,
-        "provider_subscription_missing": true,
-        "attempted_sources": [
-          "https://groww.in/ipo/subscription"
-        ],
-        "errors": [],
-        "field_sources": {
-          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
-        }
-      },
-      "readiness": {
-        "identity": true,
-        "schedule": true,
-        "price": true,
-        "issue_size": false,
-        "gmp": false,
-        "gmp_history": false,
-        "qib": true,
-        "nii": true,
-        "retail": true,
-        "total_subscription": true,
-        "prospectus": false,
-        "risks": false
-      },
-      "features": {
-        "gmp_latest_pct": null,
-        "gmp_change_1obs": null,
-        "gmp_change_3obs": null,
-        "log_qib": 1.6770965609079151,
-        "log_nii": 1.2781522025001875,
-        "log_retail": 1.6863989535702286,
-        "log_total": 1.5496879080283263,
-        "log_issue_size": null,
-        "ofs_ratio": null
-      },
-      "velocity": {
-        "minutes_since_previous": 33.9,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.0,
-        "retail_x_per_hour": 0.0,
-        "total_x_per_hour": 0.0
-      },
-      "is_closing_today": true,
-      "would_be_1430_decision_snapshot": false,
-      "recommendation": {
-        "policy_version": "research-v1.1",
-        "segment": "SME",
-        "action": "LOCKED",
-        "action_priority": 0,
-        "research_confidence": null,
-        "finality": {
-          "canonical": true,
-          "code": "CAPTURED_1430_IST",
-          "label": "CANONICAL_1430_RETAINED",
-          "captured_at_ist": "2026-12-23T14:31:13.121274+05:30"
-        },
-        "predictions": {
-          "gmp_input_pct": null,
-          "total_subscription_x": 3.71,
-          "log_total": null,
-          "gmp_prediction_pct": null,
-          "subscription_prediction_pct": null,
-          "prediction_cap_pct": 90.0
-        },
-        "primary_prediction_pct": null,
-        "ranking_score": -999.0,
-        "signal_conflict": false,
-        "reason": [
-          "Relevant data not available."
-        ],
-        "training": {
-          "source_year": 2024,
-          "source_rows": 97,
-          "gmp_complete_rows": 25,
-          "subscription_complete_rows": 97
-        },
-        "evidence": {
-          "gmp_ge_10": {
-            "cases": 7,
-            "win_rate_pct": 85.7,
-            "avg_gain_pct": 55.18,
-            "worst_gain_pct": -20.0
-          },
-          "gmp_ge_20": {
-            "cases": 4,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 90.0,
-            "worst_gain_pct": 90.0
-          },
-          "subscription_ge_20": {
-            "cases": 86,
-            "win_rate_pct": 88.4,
-            "avg_gain_pct": 37.22,
-            "worst_gain_pct": -20.0
-          }
-        },
-        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "display_decision_source": "CAPTURED_1430_IST",
-        "public_signal": {
-          "locked": true,
-          "action": "LOCKED",
-          "reason": "RELEVANT_DATA_NOT_AVAILABLE"
-        }
-      }
-    },
-    {
-      "symbol": "NEP",
-      "type": "SME",
-      "name": "Neptune Holidays",
-      "status": "LIVE",
-      "exchanges": null,
-      "details_url": null,
-      "drhp_url": null,
-      "rhp_url": null,
-      "start_date": "2026-12-21",
-      "end_date": "2026-12-23",
-      "listing_date": "2026-12-29",
-      "price_low": 68.0,
-      "price_high": 72.0,
-      "lot_size": 1600.0,
-      "issue_size_cr": null,
-      "fresh_issue_cr": null,
-      "ofs_cr": null,
-      "gmp_value": null,
-      "gmp_gain_pct": null,
-      "gmp_date": null,
-      "gmp_source": null,
-      "gmp_trends": [],
-      "qib_x": 2.46,
-      "nii_x": 2.97,
-      "retail_x": 0.24,
-      "total_x": 1.11,
-      "strengths": [],
-      "risks": [],
-      "about_company": null,
-      "raw": {
-        "symbol": "NEP",
-        "type": "SME",
-        "name": "Neptune Holidays",
-        "priceRange": "₹68.00 - ₹72.00",
-        "lotSize": "1600 Shares",
-        "status": "LIVE",
-        "schedule": {
-          "startDate": "2026-12-21",
-          "endDate": "2026-12-23",
-          "listingDate": "2026-12-29",
-          "upiMandateDeadline": "2026-12-23",
-          "allotmentFinalization": "2026-12-24",
-          "refundInitiation": "2026-12-28",
-          "shareCredit": "2026-12-28",
-          "mandateEndDate": "2027-01-07",
-          "lockInEndDateAnchor50": "2027-01-22",
-          "lockInEndDateAnchorRemaining": "2027-03-23"
-        }
-      },
-      "gmp_fallback_source": null,
-      "gmp_raw_value": null,
-      "gmp_raw_gain_pct": null,
-      "gmp_status": "FETCH_INCOMPLETE",
-      "gmp_validation": {
-        "complete": false,
-        "status": "INCOMPLETE",
-        "provider_gmp_missing": true,
-        "attempted_sources": [
-          "https://www.ipomarket.in/gmp"
-        ],
-        "errors": [
-          "ValueError: GMP source timestamp stale or future: 2026-12-22T19:32:00+05:30"
-        ],
-        "source": "https://www.ipomarket.in/gmp",
-        "source_kind": "IPOMARKET_GMP_TABLE"
-      },
-      "subscription_source": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-      "subscription_observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
-      "subscription_age_minutes": 0.0,
-      "subscription_validation": {
-        "complete": true,
-        "status": "FALLBACK",
-        "source": "https://groww.in/ipo/subscription",
-        "source_kind": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-        "observed_at_ist": "2026-12-23T23:34:51.503648+05:30",
-        "age_minutes": 0.0,
-        "provider_subscription_missing": true,
-        "attempted_sources": [
-          "https://groww.in/ipo/subscription"
-        ],
-        "errors": [],
-        "field_sources": {
-          "qib_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "nii_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "retail_x": "GROWW_CONSOLIDATED_SUBSCRIPTION",
-          "total_x": "GROWW_CONSOLIDATED_SUBSCRIPTION"
-        }
-      },
-      "readiness": {
-        "identity": true,
-        "schedule": true,
-        "price": true,
-        "issue_size": false,
-        "gmp": false,
-        "gmp_history": false,
-        "qib": true,
-        "nii": true,
-        "retail": true,
-        "total_subscription": true,
-        "prospectus": false,
-        "risks": false
-      },
-      "features": {
-        "gmp_latest_pct": null,
-        "gmp_change_1obs": null,
-        "gmp_change_3obs": null,
-        "log_qib": 1.2412685890696329,
-        "log_nii": 1.3787660946990992,
-        "log_retail": 0.2151113796169455,
-        "log_total": 0.7466879474879752,
-        "log_issue_size": null,
-        "ofs_ratio": null
-      },
-      "velocity": {
-        "minutes_since_previous": 33.9,
-        "qib_x_per_hour": 0.0,
-        "nii_x_per_hour": 0.0,
-        "retail_x_per_hour": 0.0,
-        "total_x_per_hour": 0.0
-      },
-      "is_closing_today": true,
-      "would_be_1430_decision_snapshot": false,
-      "recommendation": {
-        "policy_version": "research-v1.1",
-        "segment": "SME",
-        "action": "LOCKED",
-        "action_priority": 0,
-        "research_confidence": null,
-        "finality": {
-          "canonical": true,
-          "code": "CAPTURED_1430_IST",
-          "label": "CANONICAL_1430_RETAINED",
-          "captured_at_ist": "2026-12-23T14:31:13.121274+05:30"
-        },
-        "predictions": {
-          "gmp_input_pct": null,
-          "total_subscription_x": 1.11,
-          "log_total": null,
-          "gmp_prediction_pct": null,
-          "subscription_prediction_pct": null,
-          "prediction_cap_pct": 90.0
-        },
-        "primary_prediction_pct": null,
-        "ranking_score": -999.0,
-        "signal_conflict": false,
-        "reason": [
-          "Relevant data not available."
-        ],
-        "training": {
-          "source_year": 2024,
-          "source_rows": 97,
-          "gmp_complete_rows": 25,
-          "subscription_complete_rows": 97
-        },
-        "evidence": {
-          "gmp_ge_10": {
-            "cases": 7,
-            "win_rate_pct": 85.7,
-            "avg_gain_pct": 55.18,
-            "worst_gain_pct": -20.0
-          },
-          "gmp_ge_20": {
-            "cases": 4,
-            "win_rate_pct": 100.0,
-            "avg_gain_pct": 90.0,
-            "worst_gain_pct": 90.0
-          },
-          "subscription_ge_20": {
-            "cases": 86,
-            "win_rate_pct": 88.4,
-            "avg_gain_pct": 37.22,
-            "worst_gain_pct": -20.0
-          }
-        },
-        "disclaimer": "Research model only. It estimates listing-gain potential from historical GMP and subscription patterns; it does not consider your financial situation or guarantee profit.",
-        "display_decision_source": "CAPTURED_1430_IST",
         "public_signal": {
           "locked": true,
           "action": "LOCKED",
@@ -1026,13 +658,13 @@
         "ofs_ratio": null
       },
       "velocity": {
-        "minutes_since_previous": 33.9,
+        "minutes_since_previous": 70.1,
         "qib_x_per_hour": null,
         "nii_x_per_hour": null,
         "retail_x_per_hour": null,
         "total_x_per_hour": null
       },
-      "is_closing_today": false,
+      "is_closing_today": true,
       "would_be_1430_decision_snapshot": false,
       "recommendation": {
         "policy_version": "research-v1.1",
@@ -1041,8 +673,8 @@
         "action_priority": 0,
         "research_confidence": null,
         "finality": {
-          "code": "EARLY",
-          "label": "EARLY SIGNAL — NOT FINAL; use closing-day 2:30 PM IST decision",
+          "code": "CLOSING_DAY_PRE_1430",
+          "label": "PRELIMINARY — closes today; wait for 2:30 PM IST snapshot",
           "canonical": false
         },
         "predictions": {
@@ -1121,10 +753,11 @@
     }
   ],
   "errors": [],
-  "decision_saved_count": 6,
-  "saved_count": 6,
-  "capture_reason": "github_action_refresh_mainboard_close",
-  "public_filtered_closed_count": 0,
+  "public_filtered_closed_count": 2,
+  "public_filtered_closed_names": [
+    "Eco Fuel Systems (India)",
+    "Neptune Holidays"
+  ],
   "public_signal_policy": {
     "version": "public-signal-gate-v1",
     "locked_label": "Relevant data not available"
