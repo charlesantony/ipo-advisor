@@ -1,10 +1,10 @@
 {
   "version": "listed-tracker-v1",
-  "generated_at_ist": "2026-12-27T03:55:21.008961+05:30",
+  "generated_at_ist": "2026-12-28T04:09:16.824514+05:30",
   "current_prices_as_of_ist": "2026-12-25T16:00:00+05:30",
   "summary": {
-    "listed_records": 352,
-    "market_identity_resolved": 346,
+    "listed_records": 354,
+    "market_identity_resolved": 347,
     "current_price_available": 345,
     "unlock_schedule_available": 0,
     "duplicate_rows_removed": 4,
@@ -12,12 +12,72 @@
     "bse_identity_resolved_total": 238,
     "bse_direct_quotes": 0,
     "listing_price_market_fallbacks": 49,
-    "current_price_missing": 7,
-    "current_price_missing_due_identity": 6,
-    "current_price_missing_after_identity": 1,
+    "current_price_missing": 9,
+    "current_price_missing_due_identity": 7,
+    "current_price_missing_after_identity": 2,
     "application_size_available": 334
   },
   "records": [
+    {
+      "tracker_key": "HANDOFF|2026|SME|aparadvertisers|2026-12-22",
+      "name": "Apar Advertisers",
+      "symbol": null,
+      "market": null,
+      "market_symbol": null,
+      "bse_code": null,
+      "isin": null,
+      "ipo_type": "SME",
+      "listing_date": "2026-12-28",
+      "issue_price": 75.0,
+      "listing_price": null,
+      "listing_return_pct": null,
+      "current_price": null,
+      "current_return_pct": null,
+      "current_price_as_of_ist": null,
+      "current_price_source": null,
+      "unlock_events": [],
+      "next_unlock": null,
+      "unlock_status": "NOT_AVAILABLE",
+      "unlock_checked_at_ist": null,
+      "detail_url": null,
+      "application_shares": null,
+      "application_amount": null,
+      "application_lots": null,
+      "application_tier": null,
+      "application_source": null,
+      "listing_gain_loss": null,
+      "current_gain_loss": null
+    },
+    {
+      "tracker_key": "HANDOFF|2026|MAINBOARD|anjalilabtech|2026-12-22",
+      "name": "Anjali Labtech",
+      "symbol": "ANJALILAB",
+      "market": "NSE",
+      "market_symbol": "ANJALILAB.NS",
+      "bse_code": null,
+      "isin": "INE1L8901028",
+      "ipo_type": "MAINBOARD",
+      "listing_date": "2026-12-28",
+      "issue_price": 539.0,
+      "listing_price": null,
+      "listing_return_pct": null,
+      "current_price": null,
+      "current_return_pct": null,
+      "current_price_as_of_ist": null,
+      "current_price_source": null,
+      "unlock_events": [],
+      "next_unlock": null,
+      "unlock_status": "NOT_AVAILABLE",
+      "unlock_checked_at_ist": null,
+      "detail_url": null,
+      "application_shares": null,
+      "application_amount": null,
+      "application_lots": null,
+      "application_tier": null,
+      "application_source": null,
+      "listing_gain_loss": null,
+      "current_gain_loss": null
+    },
     {
       "tracker_key": "HANDOFF|2026|MAINBOARD|ujinpharma|2026-12-21",
       "name": "Ujin Pharma",
@@ -10646,6 +10706,7 @@
   },
   "errors": {
     "security_master": [
+      "2026-12-28: empty BSE bhavcopy",
       "2026-12-25: empty BSE bhavcopy"
     ],
     "current_price": [
@@ -10661,6 +10722,10 @@
       "HTTPError: HTTP Error 429: Too Many Requests"
     ],
     "nse_bhav": [
+      "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_28122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/products/content/sec_bhavdata_full_28122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://nsearchives.nseindia.com/emerge/corporates/content/sme28122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/emerge/corporates/content/sme28122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://nsearchives.nseindia.com/emerge/corporates/content/sme25122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://archives.nseindia.com/emerge/corporates/content/sme25122026.csv: HTTPError: HTTP Error 404: Not Found"
     ]
