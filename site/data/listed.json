@@ -1,9 +1,9 @@
 {
   "version": "listed-tracker-v1",
-  "generated_at_ist": "2026-12-28T21:49:15.113075+05:30",
+  "generated_at_ist": "2026-12-29T02:34:15.521656+05:30",
   "current_prices_as_of_ist": "2026-12-28T16:00:00+05:30",
   "summary": {
-    "listed_records": 354,
+    "listed_records": 356,
     "market_identity_resolved": 348,
     "current_price_available": 347,
     "unlock_schedule_available": 0,
@@ -12,12 +12,72 @@
     "bse_identity_resolved_total": 239,
     "bse_direct_quotes": 0,
     "listing_price_market_fallbacks": 50,
-    "current_price_missing": 7,
-    "current_price_missing_due_identity": 6,
+    "current_price_missing": 9,
+    "current_price_missing_due_identity": 8,
     "current_price_missing_after_identity": 1,
     "application_size_available": 334
   },
   "records": [
+    {
+      "tracker_key": "HANDOFF|2026|SME|neptuneholidays|2026-12-23",
+      "name": "Neptune Holidays",
+      "symbol": null,
+      "market": null,
+      "market_symbol": null,
+      "bse_code": null,
+      "isin": null,
+      "ipo_type": "SME",
+      "listing_date": "2026-12-29",
+      "issue_price": 72.0,
+      "listing_price": null,
+      "listing_return_pct": null,
+      "current_price": null,
+      "current_return_pct": null,
+      "current_price_as_of_ist": null,
+      "current_price_source": null,
+      "unlock_events": [],
+      "next_unlock": null,
+      "unlock_status": "NOT_AVAILABLE",
+      "unlock_checked_at_ist": null,
+      "detail_url": null,
+      "application_shares": null,
+      "application_amount": null,
+      "application_lots": null,
+      "application_tier": null,
+      "application_source": null,
+      "listing_gain_loss": null,
+      "current_gain_loss": null
+    },
+    {
+      "tracker_key": "HANDOFF|2026|SME|ecofuelsystemsindia|2026-12-23",
+      "name": "Eco Fuel Systems (India)",
+      "symbol": null,
+      "market": null,
+      "market_symbol": null,
+      "bse_code": null,
+      "isin": null,
+      "ipo_type": "SME",
+      "listing_date": "2026-12-29",
+      "issue_price": 108.0,
+      "listing_price": null,
+      "listing_return_pct": null,
+      "current_price": null,
+      "current_return_pct": null,
+      "current_price_as_of_ist": null,
+      "current_price_source": null,
+      "unlock_events": [],
+      "next_unlock": null,
+      "unlock_status": "NOT_AVAILABLE",
+      "unlock_checked_at_ist": null,
+      "detail_url": null,
+      "application_shares": null,
+      "application_amount": null,
+      "application_lots": null,
+      "application_tier": null,
+      "application_source": null,
+      "listing_gain_loss": null,
+      "current_gain_loss": null
+    },
     {
       "tracker_key": "HANDOFF|2026|SME|aparadvertisers|2026-12-22",
       "name": "Apar Advertisers",
@@ -10707,6 +10767,7 @@
   },
   "errors": {
     "security_master": [
+      "2026-12-29: empty BSE bhavcopy",
       "2026-12-25: empty BSE bhavcopy"
     ],
     "current_price": [
@@ -10722,6 +10783,10 @@
       "HTTPError: HTTP Error 429: Too Many Requests"
     ],
     "nse_bhav": [
+      "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_29122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/products/content/sec_bhavdata_full_29122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://nsearchives.nseindia.com/emerge/corporates/content/sme29122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/emerge/corporates/content/sme29122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://nsearchives.nseindia.com/emerge/corporates/content/sme28122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://archives.nseindia.com/emerge/corporates/content/sme28122026.csv: HTTPError: HTTP Error 404: Not Found"
     ]
