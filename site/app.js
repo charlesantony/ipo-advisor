@@ -264,9 +264,30 @@ function gmpDisplayText(value, quality="") {
 
 function gmpEvidenceText(n) {
   const v = n.gmp_validation || {};
-  if (v.status !== "CARRIED_FORWARD") return "";
   const age = relativeAge(v.observed_at_ist);
-  return age ? `Last known · ${age}` : "Last known value";
+  if (v.status === "CARRIED_FORWARD") {
+    return age ? `Last known · ${age}` : "Last known value";
+  }
+  if (v.complete && hasObservedValue(n.gmp_value)) {
+    return age ? `Unofficial · ${age}` : "Unofficial quote";
+  }
+  return "";
+}
+
+function latestGmpDisplay(n) {
+  const v = n.gmp_validation || {};
+  if (v.complete && hasObservedValue(n.gmp_value) &&
+      hasObservedValue(n.gmp_gain_pct)) {
+    return `${money(n.gmp_value)} (${signedPct(n.gmp_gain_pct)})`;
+  }
+  return gmpDisplayText(null, v.status || n.gmp_status || "");
+}
+
+function categorySubscriptionMultiple(value) {
+  if (!hasObservedValue(value) || typeof value === "boolean") return "—";
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return "—";
+  return fmt(n, "x");
 }
 
 function lockedDataMessage(n) {
@@ -421,10 +442,7 @@ function renderLive(data) {
           </div>
           <div class="metric">
             <small>Latest GMP</small>
-            <strong>${esc(gmpDisplayText(
-              p.gmp_input_pct,
-              n.gmp_validation?.status || n.gmp_status || ""
-            ))}</strong>
+            <strong>${esc(latestGmpDisplay(n))}</strong>
             ${gmpEvidenceText(n)
               ? `<div class="muted">${esc(gmpEvidenceText(n))}</div>`
               : ""}
@@ -439,6 +457,14 @@ function renderLive(data) {
           <div class="metric">
             <small>Confidence</small>
             <strong>${esc(publicConfidence || "—")}</strong>
+          </div>
+          <div class="metric" style="grid-column:1 / -1">
+            <small>Subscription by category</small>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+              <div><small>QIB</small><strong>${categorySubscriptionMultiple(n.qib_x)}</strong></div>
+              <div><small>NII</small><strong>${categorySubscriptionMultiple(n.nii_x)}</strong></div>
+              <div><small>Retail</small><strong>${categorySubscriptionMultiple(n.retail_x)}</strong></div>
+            </div>
           </div>
         </div>
 

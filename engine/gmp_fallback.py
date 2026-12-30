@@ -1,4 +1,4 @@
-"""IPO Market GMP source adapter for the original IPO Advisor.
+"""Alphave GMP source adapter for the original IPO Advisor.
 
 Preserves validate_or_fill_gmp's public contract; no changes to the model,
 site, database schema, scheduler, or subscription collection.
@@ -15,65 +15,38 @@ from zoneinfo import ZoneInfo
 from logging_utils import logger
 
 IST = ZoneInfo('Asia/Kolkata')
-GMP_URL = 'https://www.ipomarket.in/gmp'
-SOURCE_KIND = 'IPOMARKET_GMP_TABLE'
+GMP_URL = 'https://www.alphave.in/ipo'
+SOURCE_KIND = 'ALPHAVE_GMP'
 _CACHE = None
 _CACHE_SECONDS = 60
 _MAX_QUOTE_AGE_MINUTES = 120
 
 
-class _TableParser(HTMLParser):
+class _TextParser(HTMLParser):
+    """Read the server-rendered source text, excluding scripts and styles."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.tables = []
         self.text = []
-        self.table = self.row = self.cell = None
         self.ignored = 0
 
     def handle_starttag(self, tag, attrs):
-        if tag in ('script', 'style'):
+        if tag in ("script", "style"):
             self.ignored += 1
-        if self.ignored:
-            return
-        if tag == 'table':
-            self.table = []
-        elif tag == 'tr' and self.table is not None:
-            self.row = []
-        elif tag in ('td', 'th') and self.row is not None:
-            self.cell = []
+        elif not self.ignored and tag in ("h3", "h4"):
+            self.text.append("|" + tag.upper() + "|")
 
     def handle_data(self, data):
-        if self.ignored:
-            return
-        self.text.append(data)
-        if self.cell is not None:
-            self.cell.append(data)
+        if not self.ignored:
+            self.text.append(data)
 
     def handle_endtag(self, tag):
-        if tag in ('script', 'style') and self.ignored:
+        if tag in ("script", "style") and self.ignored:
             self.ignored -= 1
-            return
-        if self.ignored:
-            return
-        if tag in ('td', 'th') and self.cell is not None:
-            self.row.append(' '.join(' '.join(self.cell).split()))
-            self.cell = None
-        elif tag == 'tr' and self.row is not None:
-            if self.row:
-                self.table.append(self.row)
-            self.row = self.cell = None
-        elif tag == 'table' and self.table is not None:
-            self.tables.append(self.table)
-            self.table = self.row = self.cell = None
 
 
 def _name(s):
     s = re.sub(r'\b(?:limited|ltd|ipo)\b', ' ', str(s or '').lower())
     return re.sub(r'[^a-z0-9]', '', s)
-
-
-def _head(s):
-    return re.sub(r'[^a-z0-9₹%]', '', str(s).lower())
 
 
 def _num(s):
@@ -113,45 +86,79 @@ def _now(v=None):
     return (v if v.tzinfo else v.replace(tzinfo=IST)).astimezone(IST)
 
 
-def _source_timestamp(text, now):
-    # Source table caption: updated 18:32 IST, 17 Dec 2026.
-    # Do not manufacture a quote timestamp from the local fetch time.
-    times = set()
-    for m in re.finditer(r'\bupdated\s+(\d{1,2}:\d{2})\s*IST\s*,?\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})', text, re.I):
-        for fmt in ('%H:%M %d %b %Y', '%H:%M %d %B %Y'):
-            try:
-                times.add(datetime.strptime(m[1]+' '+m[2], fmt).replace(tzinfo=IST))
-                break
-            except ValueError:
-                pass
-    if not times:
-        raise ValueError('GMP source timestamp not found')
-    # Both segment tables are expected to carry the same update stamp.
-    observed = min(times)
-    age = (now - observed).total_seconds()/60
+_AMOUNT = r"[+-]?\d[\d,]*(?:\.\d+)?"
+_TIME = r"\d{1,2}:\d{2}\s*[ap]m"
+_DAY = r"\d{1,2}\s+[A-Za-z]+"
+_WEEKDAY = r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*"
+_QUOTE = re.compile(
+    rf"GMP\s+₹\s*({_AMOUNT})\s*\(\s*({_AMOUNT})\s*%\s+on the\s+₹\s*({_AMOUNT})"
+    rf"\s+upper band\s*\)\s*,\s*at\s+({_TIME})\s*\.",
+    re.I,
+)
+_OPEN = re.compile(
+    rf"(?P<name>.+?)\s*\((?P<segment>mainboard|SME)\)\s+Bidding\s+"
+    rf"{_WEEKDAY}\s+{_DAY}\s*[–—-]\s*{_WEEKDAY}\s+{_DAY}\s*,\s*"
+    rf"closes\s+{_WEEKDAY}\s+(?P<close>{_DAY})(?:\s+(?P<year>\d{{4}}))?\s*\.\s*"
+    rf"Price band\s+(?P<band>₹\s*{_AMOUNT}(?:\s*[–—-]\s*₹?\s*{_AMOUNT})?)\s*,",
+    re.I,
+)
+
+
+def _fresh(observed, now):
+    age = (now - observed).total_seconds() / 60
     if not 0 <= age <= _MAX_QUOTE_AGE_MINUTES:
-        raise ValueError('GMP source timestamp stale or future: '+observed.isoformat())
-    return observed
+        raise ValueError("GMP source timestamp stale or future: " + observed.isoformat())
+
+
+def _time_on(day, clock):
+    clock = re.sub(r"\s+", " ", clock.strip().upper())
+    if not re.search(r"\s[AP]M$", clock):
+        clock = re.sub(r"([AP]M)$", r" \1", clock)
+    return datetime.combine(day, datetime.strptime(clock, "%I:%M %p").time(), tzinfo=IST)
 
 
 def _parse_page(html, now):
-    parser = _TableParser(); parser.feed(html)
-    observed = _source_timestamp(' '.join(' '.join(parser.text).split()), now)
+    parser = _TextParser()
+    parser.feed(html)
+    text = " ".join(" ".join(parser.text).split()).replace("−", "-")
+    # The source dates its GMP section separately from the subscription
+    # readings. Do not treat a fresh subscription update as a fresh GMP.
+    stamps = re.findall(
+        rf"\bIPO GMP today\s+{_WEEKDAY}\s*,\s*({_DAY}\s+\d{{4}})\s*,\s*as of\s+({_TIME})\s+IST\b",
+        text, re.I,
+    )
+    if len(stamps) != 1:
+        raise ValueError("GMP source timestamp missing or ambiguous")
+    day_text, clock = stamps[0]
+    day = datetime.strptime(day_text, "%d %B %Y").date()
+    observed = _time_on(day, clock)
+    _fresh(observed, now)
+
+    section = re.search(r"\|H3\|\s*Open for bidding now\s+(.+?)(?=\|H3\||$)", text, re.I)
+    if not section:
+        raise ValueError("Open IPO source section missing")
+    # A heading starts each issue. Restrict extraction to that issue's
+    # own section, not the summary or subscription text.
     rows = []
-    schema_count = 0
-    required = ('company', 'priceband', 'gmp₹', 'gmp%', 'estlisting', 'status', 'closedate')
-    for table in parser.tables:
-        mapping = None
-        for row in table:
-            headers = [_head(x) for x in row]
-            if all(headers.count(k)==1 for k in required):
-                mapping = {k:headers.index(k) for k in required}
-                schema_count += 1
-                continue
-            if mapping is not None and len(row)>max(mapping.values()):
-                rows.append({k:row[i] for k,i in mapping.items()})
-    if not schema_count or not rows:
-        raise ValueError('GMP source schema missing or empty')
+    for chunk in section[1].split("|H4|"):
+        m = _OPEN.match(chunk.strip())
+        if not m:
+            continue
+        row = m.groupdict()
+        remainder = chunk.strip()[m.end():]
+        quotes = list(_QUOTE.finditer(remainder))
+        absent = re.findall(r"No grey.market premium reported\s*\(\s*₹\s*0\s*\)\s*\.", remainder, re.I)
+        if len(quotes) == 1 and not absent:
+            quote = quotes[0]
+            row.update(gmp=quote[1], pct=quote[2], quote_price=quote[3],
+                       quote_time=_time_on(day, quote[4]))
+        elif not quotes and len(absent) == 1:
+            row.update(gmp=None, pct=None, quote_price=None, quote_time=observed)
+        else:
+            continue
+        rows.append(row)
+    if not rows:
+        raise ValueError("GMP source schema missing or empty")
     return rows, observed
 
 
@@ -164,7 +171,7 @@ def _load_page(now):
     req = urllib.request.Request(GMP_URL, headers={'User-Agent':'IPO-Advisor/1.0', 'Accept':'text/html,application/xhtml+xml'})
     with urllib.request.urlopen(req, timeout=12) as resp:
         url = urllib.parse.urlsplit(resp.geturl())
-        if url.scheme != 'https' or url.hostname not in {'www.ipomarket.in','ipomarket.in'}:
+        if url.scheme != 'https' or url.hostname not in {'www.alphave.in','alphave.in'}:
             raise ValueError('Unexpected GMP redirect')
         body = resp.read(5_000_001)
         if len(body)>5_000_000:
@@ -175,32 +182,57 @@ def _load_page(now):
     return rows, observed
 
 
-def _quote(rows, record):
-    name = _name(record.get('name'))
-    price = _num(record.get('price_high'))
-    end = _date(record.get('end_date'))
+def _quote(rows, record, now, observed):
+    name = _name(record.get("name"))
+    price = _num(record.get("price_high"))
+    end = _date(record.get("end_date"))
     if not name or not price or price <= 0 or not end:
-        raise ValueError('IPO identity, price or closing date unavailable')
-    matches = [r for r in rows if _name(r['company'])==name and _date(r['closedate'])==end and _band_high(r['priceband'])==price]
-    if not matches:
-        # No exact match means no validated quote, not proof that GMP is zero.
-        raise ValueError('No exact IPO/price/closing-date match')
-    values = set()
-    for r in matches:
-        if r['status'].strip().upper() not in {'OPEN','CLOSED','UPCOMING'}:
-            raise ValueError('Unrecognized IPO status')
-        gmp,pct,listing = (_num(r[k]) for k in ('gmp₹','gmp%','estlisting'))
-        if gmp is None and pct is None and listing is None:
-            values.add(None)
+        raise ValueError("IPO identity, price or closing date unavailable")
+    end_day = datetime.fromisoformat(end).date()
+    # The open section displays day/month without a year for current IPOs.
+    # Limit inference to an imminent close, including a January rollover.
+    if not 0 <= (end_day - observed.date()).days <= 30:
+        raise ValueError("IPO closing date outside current open-IPO window")
+    segment = str(record.get("type") or "").upper()
+    matches = []
+    for row in rows:
+        if _name(row["name"]) != name or _band_high(row["band"]) != price:
             continue
-        if gmp is None or pct is None or listing is None or gmp <= -price:
-            raise ValueError('Incomplete or invalid GMP row')
-        expected = gmp*100/price
-        if abs(expected-pct)>.06 or abs(price+gmp-listing)>.51:
-            raise ValueError('GMP percentage or estimated price mismatch')
-        values.add((gmp,round(expected,2)))
-    if len(values)!=1:
-        raise ValueError('Conflicting GMP rows')
+        if segment not in {"MAINBOARD", "SME"} or row["segment"].upper() != segment:
+            continue
+        if row["year"] and int(row["year"]) != end_day.year:
+            continue
+        try:
+            closing = datetime.strptime(row["close"] + " " + str(end_day.year), "%d %b %Y").date()
+        except ValueError:
+            try:
+                closing = datetime.strptime(row["close"] + " " + str(end_day.year), "%d %B %Y").date()
+            except ValueError:
+                continue
+        if closing == end_day:
+            matches.append(row)
+    if not matches:
+        raise ValueError("No exact IPO/segment/price/closing-date match")
+    values = set()
+    for row in matches:
+        quote_time = row["quote_time"]
+        _fresh(quote_time, now)
+        if quote_time > observed:
+            raise ValueError("GMP quote newer than source timestamp")
+        if row["gmp"] is None:
+            values.add((None, quote_time))
+            continue
+        gmp, pct, quote_price = (_num(row[k]) for k in ("gmp", "pct", "quote_price"))
+        if gmp is None or pct is None or quote_price != price or gmp <= -price:
+            raise ValueError("Incomplete or invalid GMP quote")
+        expected = gmp * 100 / price
+        # Source displays rounded percentages (typically one decimal).
+        decimals = len(row["pct"].split(".")[-1]) if "." in row["pct"] else 0
+        if abs(expected - pct) > 0.5 * 10 ** (-decimals) + 1e-6:
+            raise ValueError("GMP percentage mismatch")
+        values.add(((gmp, round(expected, 2)), quote_time))
+    if len(values) != 1:
+        raise ValueError("Conflicting GMP rows")
     return next(iter(values))
 
 
@@ -220,12 +252,12 @@ def validate_or_fill_gmp(record, previous=None, now_ist=None, max_carry_age_minu
     try:
         now = _now(now_ist)
         rows, observed = _load_page(now)
-        quote = _quote(rows,item)
+        quote, observed = _quote(rows, item, now, observed)
         validation.update(observed_at_ist=observed.isoformat(),age_minutes=round((now-observed).total_seconds()/60,1))
         item['gmp_source'] = GMP_URL
         if quote is None or quote[0]==0:
             item['gmp_status'] = 'NOT_AVAILABLE'
-            validation.update(complete=True,status='ZERO_UNVERIFIED' if quote else 'VERIFIED_ABSENT')
+            validation.update(complete=True,status="ZERO_UNVERIFIED",note="No premium reported; zero is not a verified trade quote.")
             if quote:
                 item['gmp_raw_value'],item['gmp_raw_gain_pct']=quote
         else:
