@@ -1,15 +1,15 @@
 {
   "version": "listed-tracker-v1",
-  "generated_at_ist": "2026-12-30T23:26:15.309610+05:30",
+  "generated_at_ist": "2026-12-31T00:09:43.729336+05:30",
   "current_prices_as_of_ist": "2026-12-30T16:00:00+05:30",
   "summary": {
-    "listed_records": 360,
-    "market_identity_resolved": 354,
-    "current_price_available": 353,
+    "listed_records": 361,
+    "market_identity_resolved": 355,
+    "current_price_available": 354,
     "unlock_schedule_available": 0,
     "duplicate_rows_removed": 4,
     "bse_identities_added": 0,
-    "bse_identity_resolved_total": 242,
+    "bse_identity_resolved_total": 243,
     "bse_direct_quotes": 0,
     "listing_price_market_fallbacks": 53,
     "current_price_missing": 7,
@@ -18,6 +18,36 @@
     "application_size_available": 334
   },
   "records": [
+    {
+      "tracker_key": "HANDOFF|2026|MAINBOARD|ndrinvittrust|2026-12-22",
+      "name": "NDR InvIT Trust",
+      "symbol": "NDRINVIT",
+      "market": "BSE",
+      "market_symbol": "545089.BO",
+      "bse_code": "545089",
+      "isin": "INE0Q7Q23015",
+      "ipo_type": "MAINBOARD",
+      "listing_date": "2026-12-31",
+      "issue_price": 145.0,
+      "listing_price": null,
+      "listing_return_pct": null,
+      "current_price": 141.02,
+      "current_return_pct": -2.74,
+      "current_price_as_of_ist": "2026-12-30T16:00:00+05:30",
+      "current_price_source": "BSE_UDIFF_BHAVCOPY",
+      "unlock_events": [],
+      "next_unlock": null,
+      "unlock_status": "NOT_AVAILABLE",
+      "unlock_checked_at_ist": null,
+      "detail_url": null,
+      "application_shares": null,
+      "application_amount": null,
+      "application_lots": null,
+      "application_tier": null,
+      "application_source": null,
+      "listing_gain_loss": null,
+      "current_gain_loss": null
+    },
     {
       "tracker_key": "HANDOFF|2026|MAINBOARD|supreetchemicals|2026-12-24",
       "name": "Supreet Chemicals",
@@ -10890,6 +10920,7 @@
   },
   "errors": {
     "security_master": [
+      "2026-12-31: empty BSE bhavcopy",
       "2026-12-25: empty BSE bhavcopy"
     ],
     "current_price": [
@@ -10906,6 +10937,10 @@
       "HTTPError: HTTP Error 429: Too Many Requests"
     ],
     "nse_bhav": [
+      "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_31122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/products/content/sec_bhavdata_full_31122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://nsearchives.nseindia.com/emerge/corporates/content/sme31122026.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/emerge/corporates/content/sme31122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://nsearchives.nseindia.com/emerge/corporates/content/sme30122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://archives.nseindia.com/emerge/corporates/content/sme30122026.csv: HTTPError: HTTP Error 404: Not Found"
     ]
