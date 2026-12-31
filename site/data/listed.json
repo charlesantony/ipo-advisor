@@ -1,6 +1,6 @@
 {
   "version": "listed-tracker-v1",
-  "generated_at_ist": "2026-12-31T23:33:27.355347+05:30",
+  "generated_at_ist": "2027-01-01T00:26:04.660921+05:30",
   "current_prices_as_of_ist": "2026-12-31T16:00:00+05:30",
   "summary": {
     "listed_records": 361,
@@ -10920,6 +10920,7 @@
   },
   "errors": {
     "security_master": [
+      "2027-01-01: empty BSE bhavcopy",
       "2026-12-25: empty BSE bhavcopy"
     ],
     "current_price": [
@@ -10936,6 +10937,10 @@
       "HTTPError: HTTP Error 429: Too Many Requests"
     ],
     "nse_bhav": [
+      "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_01012027.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/products/content/sec_bhavdata_full_01012027.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://nsearchives.nseindia.com/emerge/corporates/content/sme01012027.csv: HTTPError: HTTP Error 404: Not Found",
+      "https://archives.nseindia.com/emerge/corporates/content/sme01012027.csv: HTTPError: HTTP Error 404: Not Found",
       "https://nsearchives.nseindia.com/emerge/corporates/content/sme31122026.csv: HTTPError: HTTP Error 404: Not Found",
       "https://archives.nseindia.com/emerge/corporates/content/sme31122026.csv: HTTPError: HTTP Error 404: Not Found"
     ]
